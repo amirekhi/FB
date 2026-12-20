@@ -1,0 +1,2543 @@
+@import "tailwindcss";
+@import "@squircle/tailwindcss";
+
+/* Ensure domain TSX is scanned for utility classes (webpage CQ layouts, etc.). */
+@source "../domains/**/*.{js,ts,jsx,tsx}";
+@source "../gradian-ui/**/*.{js,ts,jsx,tsx}";
+
+@theme {
+  /* Gateway UI kit aliases → existing shadcn HSL tokens (no visual drift elsewhere). */
+  --color-background: hsl(var(--background));
+  --color-surface: hsl(var(--card));
+  --color-surface-hover: hsl(var(--muted));
+  --color-surface-elevated: hsl(var(--popover));
+  --color-border: hsl(var(--border));
+  --color-muted: hsl(var(--muted-foreground));
+  --color-foreground: hsl(var(--foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-hover: hsl(var(--accent));
+  --color-accent-muted: hsl(var(--accent) / 0.15);
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  /*
+   * Neutralize Tailwind `slate-*` → zinc charcoal stack.
+   * Default slate is blue-navy; app dark UI should match the new sidebar tray.
+   */
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f4f4f5;
+  --color-slate-200: #e4e4e7;
+  --color-slate-300: #d4d4d8;
+  --color-slate-400: #a1a1aa;
+  --color-slate-500: #71717a;
+  --color-slate-600: #52525b;
+  --color-slate-700: #3f3f46;
+  --color-slate-800: #27272a;
+  --color-slate-900: #18181b;
+  --color-slate-950: #09090b;
+
+  --color-pitch-violet-50: #f2edfe;
+  --color-pitch-violet-100: #ebe3fe;
+  --color-pitch-violet-200: #c6a5ff;
+  --color-pitch-violet-300: #a981ff;
+  --color-pitch-violet-400: #8453f4;
+  --color-pitch-violet-500: #5318eb;
+  --color-pitch-violet-600: #4512c4;
+  --color-pitch-violet-700: #380f9e;
+  --color-pitch-violet-800: #280f62;
+  --color-pitch-violet-900: #1a0a42;
+  --color-pitch-violet-950: #0c021c;
+
+  --color-pitch-lime-100: #ecf8d4;
+  --color-pitch-lime-200: #daf2ac;
+  --color-pitch-lime-300: #c4ee87;
+  --color-pitch-lime-400: #abe05e;
+  --color-pitch-lime-500: #93ce3e;
+
+  --color-pitch-ink-0: #ffffff;
+  --color-pitch-ink-50: #f6f6f6;
+  --color-pitch-ink-200: #e5e5e5;
+  --color-pitch-ink-400: #999999;
+  --color-pitch-ink-500: #666666;
+  --color-pitch-ink-700: #363636;
+  --color-pitch-ink-900: #0c021c;
+  --color-pitch-canvas: #280f62;
+
+  --font-sans: 'Estedad', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-estedad: 'Estedad', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-pitch-display: var(--pitch-display-font), 'Estedad', system-ui, sans-serif;
+  --font-pitch-mono: var(--pitch-mono-font), 'Estedad', ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-pitch-soft: 0 20px 60px -20px rgba(198, 165, 255, 0.35);
+  --shadow-pitch-card: 0 10px 40px -12px rgba(40, 15, 98, 0.18);
+  --shadow-pitch-lift: 0 30px 80px -24px rgba(83, 24, 235, 0.3);
+
+  --background-image-pitch-hero: radial-gradient(
+    120% 120% at 50% 0%,
+    #5318eb 0%,
+    #280f62 45%,
+    #0c021c 100%
+  );
+  --background-image-pitch-card-soft: linear-gradient(135deg, #ebe3fe 0%, #c6a5ff 100%);
+
+  --max-width-container: 1280px;
+}
+
+/*
+ * Class dark mode with higher specificity than bare light utilities so
+ * `bg-zinc-200 dark:bg-black` actually switches (Tailwind v4 `:where()` dark
+ * is zero-specificity and often loses to the light class by source order).
+ * Intro embedded app islands (.gradian-app-island) stay on the light side.
+ * See gradian-tokens.ts → gradianAppSurface / gradianEmbeddedAppShell.
+ */
+@custom-variant dark {
+  .dark &:not(:where(.gradian-app-island, .gradian-app-island *)),
+  &.dark:not(:where(.gradian-app-island)) {
+    @slot;
+  }
+}
+
+/* Chat Hashtag and Mention Styles */
+.hashtag-inline {
+  display: inline;
+  color: #3b82f6; /* blue-500 */
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: color 0.2s;
+  direction: ltr; /* Always left-to-right for hashtags */
+}
+
+/* Markdown styles for chat input */
+.chat-input-editable strong {
+  font-weight: 700;
+  color: inherit;
+}
+
+.chat-input-editable em {
+  font-style: italic;
+  color: inherit;
+}
+
+.chat-input-editable code.inline-code {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #e83e8c;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+.dark .chat-input-editable code.inline-code {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f472b6;
+}
+
+.chat-input-editable pre {
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 0.375rem;
+  overflow-x: auto;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.875em;
+  line-height: 1.5;
+}
+
+.dark .chat-input-editable pre {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.chat-input-editable pre code.block-code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  border-radius: 0;
+  display: block;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.chat-input-editable del {
+  text-decoration: line-through;
+  opacity: 0.7;
+  color: inherit;
+}
+
+.hashtag-inline:hover {
+  color: #2563eb; /* blue-600 */
+}
+
+.dark .hashtag-inline {
+  color: #60a5fa; /* blue-400 */
+}
+
+.dark .hashtag-inline:hover {
+  color: #93c5fd; /* blue-300 */
+}
+
+/* Hashtags rendered as markdown anchors inside chat bubbles */
+.chat-message-content a[href^="#hashtag-"] {
+  color: #3b82f6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.chat-message-content a[href^="#hashtag-"]:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.dark .chat-message-content a[href^="#hashtag-"] {
+  color: #60a5fa;
+}
+
+.dark .chat-message-content a[href^="#hashtag-"]:hover {
+  color: #93c5fd;
+}
+
+.mention-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  margin: 0 0.125rem;
+  background: rgba(139, 92, 246, 0.15); /* violet-500 with 15% opacity - more visible */
+  color: rgb(139, 92, 246); /* violet-500 - solid color for better readability */
+  border: 1px solid rgba(139, 92, 246, 0.2); /* subtle border */
+  border-radius: 0.375rem;
+  font-weight: 600; /* bolder for readability */
+  font-size: 0.875rem;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.mention-inline:hover {
+  background: rgba(139, 92, 246, 0.25); /* more opaque on hover */
+  color: rgb(124, 58, 237); /* violet-600 on hover */
+  border-color: rgba(139, 92, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Dark mode styles for mentions - lighter colors for better readability */
+.dark .mention-inline {
+  background: rgba(167, 139, 250, 0.2); /* violet-300 with 20% opacity for dark mode */
+  color: rgb(196, 181, 253); /* violet-300 - lighter color for dark backgrounds */
+  border-color: rgba(167, 139, 250, 0.3);
+}
+
+.dark .mention-inline:hover {
+  background: rgba(167, 139, 250, 0.3); /* more opaque on hover in dark mode */
+  color: rgb(221, 214, 254); /* violet-200 - even lighter on hover */
+  border-color: rgba(167, 139, 250, 0.4);
+}
+
+/* Hide EndLine component in chat message bubbles */
+.chat-message-content + *[class*="endline"],
+.chat-message-content + *[class*="end-line"],
+.chat-message-content ~ *[class*="endline"],
+.chat-message-content ~ *[class*="end-line"],
+[class*="chat-message"] *[class*="endline"],
+[class*="chat-message"] *[class*="end-line"],
+.chat-message-content [class*="endline"],
+.chat-message-content [class*="end-line"] {
+  display: none !important;
+}
+
+/* Style hashtags and mentions in markdown-rendered chat messages */
+.chat-message-content p:has-text("#"),
+.chat-message-content p:has-text("@"),
+.chat-message-content li:has-text("#"),
+.chat-message-content li:has-text("@") {
+  /* Fallback for browsers that don't support :has-text */
+}
+
+/* Style hashtags in markdown content */
+.chat-message-content :is(p, li, td, th, blockquote) {
+  /* Use regex-like matching via CSS - we'll use a different approach */
+}
+
+/* Use a more specific approach: style text nodes containing # or @ */
+.chat-message-content {
+  /* Process hashtags and mentions via JavaScript after markdown renders */
+}
+
+/* Swagger UI dark mode overrides */
+.dark .swagger-ui {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.dark .swagger-ui * {
+  color: hsl(var(--foreground));
+}
+
+.dark .swagger-ui .scheme-container,
+.dark .swagger-ui .opblock-tag-section,
+.dark .swagger-ui .opblock,
+.dark .swagger-ui .model-box,
+.dark .swagger-ui .info,
+.dark .swagger-ui .topbar {
+  background-color: hsl(var(--background));
+  border-color: hsl(var(--border));
+}
+
+.dark .swagger-ui .opblock-summary,
+.dark .swagger-ui .opblock-description-wrapper,
+.dark .swagger-ui .opblock-body,
+.dark .swagger-ui .parameters-col_description,
+.dark .swagger-ui .response-col_description,
+.dark .swagger-ui table,
+.dark .swagger-ui .model,
+.dark .swagger-ui .response,
+.dark .swagger-ui .responses-inner {
+  background-color: hsl(var(--card));
+}
+
+.dark .swagger-ui .btn,
+.dark .swagger-ui .opblock-summary-control,
+.dark .swagger-ui .opblock-summary-method {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-color: hsl(var(--primary));
+}
+
+.dark .swagger-ui a {
+  color: hsl(var(--primary));
+}
+
+.dark .swagger-ui .tab,
+.dark .swagger-ui .tab li {
+  background-color: hsl(var(--background));
+}
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 240 10% 3.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 3.9%;
+  --primary: 262 83% 58%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 240 4.8% 95.9%;
+  --secondary-foreground: 240 5.9% 10%;
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
+  --accent: 262 83% 58%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  --ring: 262 83% 58%;
+  --radius: 0.75rem;
+  --gradient-start: 262 83% 58%;
+  --gradient-end: 280 100% 70%;
+}
+
+.dark {
+  /* True charcoal — hue 0 so surfaces stay neutral (no blue/purple cast). */
+  --background: 0 0% 6.7%; /* ~#111113 */
+  --foreground: 0 0% 96%;
+  --card: 0 0% 10%; /* ~#1a1a1a */
+  --card-foreground: 0 0% 96%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 96%;
+  --primary: 262 83% 62%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 13.5%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 0 0% 12%;
+  --muted-foreground: 0 0% 68%;
+  --accent: 262 83% 62%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 20%;
+  --input: 0 0% 16%;
+  --ring: 262 83% 62%;
+  --gradient-start: 262 83% 62%;
+  --gradient-end: 280 100% 70%;
+  color-scheme: dark;
+}
+
+/* Collapsed sidebar brand toggle — force white stroke/icon (not muted slate). */
+html.dark .app-shell-sidebar .sidebar-brand-toggle,
+html.dark .app-shell-mobile-sidebar .sidebar-brand-toggle,
+.app-shell-sidebar .sidebar-brand-toggle,
+.app-shell-mobile-sidebar .sidebar-brand-toggle {
+  color: #ffffff !important;
+}
+
+html.dark .app-shell-sidebar .sidebar-brand-toggle svg,
+html.dark .app-shell-mobile-sidebar .sidebar-brand-toggle svg,
+.app-shell-sidebar .sidebar-brand-toggle svg,
+.app-shell-mobile-sidebar .sidebar-brand-toggle svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Collapsed rail nav icons — brighter on charcoal tray (keep admin crowns gold) */
+html.dark .app-shell-sidebar [data-sidebar-collapsed='true'] a svg:not(.system-admin-crown),
+html.dark .app-shell-sidebar [data-sidebar-collapsed='true'] button:not(.sidebar-brand-toggle) svg:not(.system-admin-crown) {
+  color: rgb(250 250 250);
+  stroke: currentColor;
+}
+
+html.dark .app-shell-sidebar [data-sidebar-collapsed='true'] a svg.system-admin-crown,
+html.dark .app-shell-sidebar [data-sidebar-collapsed='true'] button:not(.sidebar-brand-toggle) svg.system-admin-crown,
+.app-shell-sidebar [data-sidebar-collapsed='true'] a svg.system-admin-crown,
+.app-shell-sidebar [data-sidebar-collapsed='true'] button:not(.sidebar-brand-toggle) svg.system-admin-crown {
+  color: rgb(245 158 11) !important; /* amber-500 */
+  stroke: rgb(217 119 6) !important; /* amber-600 */
+  fill: rgb(251 191 36 / 0.55) !important; /* amber-400/55 */
+}
+
+html.dark .app-shell-sidebar [data-sidebar-collapsed='true'] a svg.system-admin-crown,
+html.dark .app-shell-sidebar [data-sidebar-collapsed='true'] button:not(.sidebar-brand-toggle) svg.system-admin-crown {
+  color: rgb(252 211 77) !important; /* amber-300 */
+  stroke: rgb(252 211 77) !important;
+  fill: rgb(251 191 36 / 0.45) !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+button {
+  cursor: pointer;
+  user-select: none !important;
+}
+
+/* Hide mermaid.js temporary render containers left on body (not diagram SVG nodes) */
+body > [id^="dmermaid-"] {
+  display: none !important;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Estedad', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Match MainLayout shell canvas (APP_SHELL_BACKGROUND_CLASSES) so any bleed matches gutters. */
+body[data-gradian-app-shell='true'] {
+  background-color: #e4e4e7; /* zinc-200 */
+}
+
+html.dark body[data-gradian-app-shell='true'] {
+  background-color: #09090b;
+}
+
+/**
+ * App shell: fixed sidebar + in-flow main column (scroll lives inside the shell).
+ * Radix Select/Dialog mounts RemoveScroll, which injects body margin equal to the
+ * scrollbar width (often with !important, after this stylesheet). The fixed
+ * sidebar stays put while the main column shifts — a visible gap between
+ * sidebar and content (especially in RTL).
+ *
+ * Double the attribute for higher specificity than react-remove-scroll-bar's
+ * `body[data-scroll-locked]` rule so our reset still wins. The shell already
+ * prevents body scroll via `.app-shell-root { overflow: hidden }`.
+ */
+html body[data-scroll-locked][data-scroll-locked],
+html body.with-scroll-bars-hidden {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+  --removed-body-scroll-bar-size: 0px;
+}
+
+/* Persian/Arabic: ensure Estedad is used with proper shaping so پ (pe) and چ (che) dots render correctly */
+[dir="rtl"],
+[lang="fa"],
+[lang="ar"] {
+  font-family: 'Estedad', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ccmp" 1, "rlig" 1, "locl" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Password fields inherit page direction unless an element sets dir explicitly
+ * (e.g. dir="ltr" on form-builder PasswordInput). Do not force LTR here — it
+ * left-aligns placeholders in RTL shells and clashes with the eye toggle. */
+
+/*
+ * Estedad / Persian–Arabic: overflow:hidden from truncate & line-clamp clips
+ * glyph descenders (پ، چ، گ، y, g, …) when the line box is too tight.
+ * Apply once here so titles/descriptions stay readable without per-component leading hacks.
+ * Heading defaults live in @layer base so explicit leading-* utilities can still override.
+ * Truncate/clamp line-height is in @layer utilities — use leading-* when you need tighter type.
+ */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    line-height: 1.4;
+  }
+
+  p {
+    line-height: 1.5;
+  }
+}
+
+[dir="rtl"] label,
+[lang="fa"] label,
+[lang="ar"] label,
+html[lang="fa"] label,
+html[lang="ar"] label {
+  line-height: 1.5;
+}
+
+/* Truncation / clamp: room for descenders inside the overflow box */
+@layer utilities {
+  .truncate,
+  .line-clamp-1,
+  .line-clamp-2,
+  .line-clamp-3,
+  .line-clamp-4,
+  .line-clamp-5,
+  .line-clamp-6 {
+    line-height: 1.5;
+    padding-block: 1px;
+  }
+}
+
+label {
+  font-size: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Modern minimal scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.25);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+  border: 1px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: hsl(var(--primary) / 0.7);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Thin scrollbar on hover for better visibility */
+:hover::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.35);
+}
+
+/* Modern scrollbar for authentication pages */
+.modern-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.4) transparent;
+}
+
+.modern-scrollbar::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.modern-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.modern-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    hsl(var(--muted-foreground) / 0.3) 0%,
+    hsl(var(--muted-foreground) / 0.4) 100%
+  );
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modern-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    hsl(var(--primary) / 0.4) 0%,
+    hsl(var(--primary) / 0.6) 100%
+  );
+  border: 1px solid transparent;
+  transform: scale(1.1);
+}
+
+.modern-scrollbar::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(
+    180deg,
+    hsl(var(--primary) / 0.6) 0%,
+    hsl(var(--primary) / 0.8) 100%
+  );
+}
+
+.modern-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/**
+ * Chart card toolbar: horizontal swipe on mobile without wrapping.
+ */
+.chart-toolbar-scroll {
+  scrollbar-gutter: stable;
+  /* Prefer horizontal pan; no pinch-zoom (viewport also locks scale). */
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+}
+
+@media (max-width: 640px) {
+  .chart-toolbar-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+}
+
+/* Hide scrollbar utility */
+.hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Gradient utilities */
+.gradient-primary {
+  background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Modern shadows */
+.shadow-modern {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-modern-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Animation utilities */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+/* Sign-in page animations.
+ * Opacity/blur live only in keyframes — never as static rules — so content stays
+ * visible if the animation is interrupted, reduced-motion is on, or CSS fails to load. */
+.animate-element {
+  animation: fadeSlideIn 0.6s ease-out both;
+}
+
+.animate-slide-right {
+  animation: slideRightIn 0.8s ease-out both;
+}
+
+.animate-testimonial {
+  animation: testimonialIn 0.6s ease-out both;
+}
+
+/* Auth mobile backdrop — slow drifting orbs */
+@keyframes authOrbFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 8%, 0) scale(1.06);
+  }
+}
+
+@keyframes authOrbFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-8%, -5%, 0) scale(1.08);
+  }
+}
+
+@keyframes authOrbFloatC {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-50%, -6%, 0) scale(1.05);
+  }
+}
+
+@keyframes authGridDrift {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 48px 48px, 48px 48px;
+  }
+}
+
+.animate-auth-orb-a {
+  animation: authOrbFloatA 18s ease-in-out infinite;
+}
+
+.animate-auth-orb-b {
+  animation: authOrbFloatB 22s ease-in-out infinite;
+}
+
+.animate-auth-orb-c {
+  animation: authOrbFloatC 26s ease-in-out infinite;
+}
+
+.animate-auth-grid {
+  animation: authGridDrift 48s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-element,
+  .animate-slide-right,
+  .animate-testimonial {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .animate-auth-orb-a,
+  .animate-auth-orb-b,
+  .animate-auth-orb-c,
+  .animate-auth-grid {
+    animation: none !important;
+  }
+
+  .beam-spin-6,
+  .beam-spin-7-reverse,
+  .beam-spin-8,
+  .beam-spin-10-reverse {
+    animation: none !important;
+  }
+}
+
+/* NeonOrbs — live in global CSS so auth hero paints with first stylesheet
+ * (styled-jsx waited on the client chunk and looked “blocked” on cold login). */
+.beam-container {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.beam-light {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 60px;
+  height: 4px;
+  margin-left: -30px;
+  border-radius: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(139, 92, 246, 0.45) 25%,
+    rgba(167, 139, 250, 0.85) 62%,
+    rgba(251, 146, 60, 0.55) 100%
+  );
+  box-shadow:
+    0 0 16px 3px rgba(139, 92, 246, 0.32),
+    0 0 26px 4px rgba(251, 146, 60, 0.1);
+}
+
+.dark .beam-light {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(139, 92, 246, 0.5) 25%,
+    rgba(196, 181, 253, 0.9) 62%,
+    rgba(251, 146, 60, 0.5) 100%
+  );
+  box-shadow:
+    0 0 16px 3px rgba(167, 139, 250, 0.4),
+    0 0 26px 4px rgba(251, 146, 60, 0.12);
+}
+
+.orb-light {
+  background: radial-gradient(circle at 50% 50%, #f8fafc 0%, #f1f5f9 90%, transparent 100%);
+  box-shadow:
+    0 0 50px 2px rgba(139, 92, 246, 0.16),
+    0 0 90px 4px rgba(168, 85, 247, 0.08),
+    inset 0 0 50px 2px rgba(148, 163, 184, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.dark .orb-light {
+  background: radial-gradient(circle at 50% 50%, #141416 0%, #141416 90%, transparent 100%);
+  box-shadow:
+    0 0 50px 2px rgba(139, 92, 246, 0.22),
+    0 0 90px 4px rgba(167, 139, 250, 0.1),
+    inset 0 0 50px 2px rgba(226, 232, 240, 0.03);
+  border: 1px solid rgba(226, 232, 240, 0.1);
+}
+
+.beam-spin-6 {
+  animation: neon-orb-spin 6s linear infinite;
+}
+
+.beam-spin-7-reverse {
+  animation: neon-orb-spin-reverse 7s linear infinite;
+}
+
+.beam-spin-8 {
+  animation: neon-orb-spin 8s linear infinite;
+}
+
+.beam-spin-10-reverse {
+  animation: neon-orb-spin-reverse 10s linear infinite;
+}
+
+@keyframes neon-orb-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes neon-orb-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-delay-100 {
+  animation-delay: 0.1s;
+}
+
+.animate-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animate-delay-300 {
+  animation-delay: 0.3s;
+}
+
+.animate-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animate-delay-500 {
+  animation-delay: 0.5s;
+}
+
+.animate-delay-600 {
+  animation-delay: 0.6s;
+}
+
+.animate-delay-700 {
+  animation-delay: 0.7s;
+}
+
+.animate-delay-800 {
+  animation-delay: 0.8s;
+}
+
+.animate-delay-900 {
+  animation-delay: 0.9s;
+}
+
+.animate-delay-1000 {
+  animation-delay: 1s;
+}
+
+.animate-delay-1200 {
+  animation-delay: 1.2s;
+}
+
+.animate-delay-1400 {
+  animation-delay: 1.4s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+}
+
+@keyframes slideRightIn {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateX(0px);
+  }
+}
+
+@keyframes testimonialIn {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px) scale(1);
+  }
+}
+
+/* Sileo — quieter motion + neutral state badges (matches app charcoal chrome) */
+:root {
+  /* Stock Sileo easing overshoots past 1 (bounce). Calm ease-out instead. */
+  --sileo-spring-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --sileo-duration: 400ms;
+  --sileo-width: 340px;
+  --sileo-height: 40px;
+  /* Desaturated status dots — accent under ~3%, never violet */
+  --sileo-state-success: oklch(0.62 0.11 145);
+  --sileo-state-loading: oklch(0.55 0 0);
+  --sileo-state-error: oklch(0.56 0.15 25);
+  --sileo-state-warning: oklch(0.7 0.11 85);
+  --sileo-state-info: oklch(0.55 0.06 240);
+  --sileo-state-action: oklch(0.42 0.02 260);
+}
+
+/*
+ * Stock Sileo viewport is z-index:50 — page loaders, sticky chrome, and stacked
+ * cards paint over it. Match Sonner so toasts always sit on top.
+ */
+[data-sileo-viewport] {
+  z-index: 999999999 !important;
+}
+
+[data-sileo-toast] {
+  font-family: 'Estedad', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Title / body contrast for themed pills (dark fill ↔ light fill). */
+[data-sileo-viewport][data-theme='light'] [data-sileo-title] {
+  color: rgba(255, 255, 255, 0.96);
+}
+
+[data-sileo-viewport][data-theme='dark'] [data-sileo-title] {
+  color: rgba(17, 17, 19, 0.94);
+}
+
+[data-sileo-viewport][data-theme='light'] [data-sileo-description] {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+[data-sileo-viewport][data-theme='dark'] [data-sileo-description] {
+  color: rgba(17, 17, 19, 0.58);
+}
+
+/* Soften enter/exit: less scale punch, shorter travel */
+[data-sileo-toast]:not([data-ready="true"]) {
+  transform: translateZ(0) scale(0.985);
+}
+
+[data-sileo-viewport][data-position^="top"] [data-sileo-toast]:not([data-ready="true"]) {
+  transform: translateY(-3px) scale(0.985);
+}
+
+[data-sileo-viewport][data-position^="bottom"] [data-sileo-toast]:not([data-ready="true"]) {
+  transform: translateY(3px) scale(0.985);
+}
+
+[data-sileo-viewport][data-position^="top"]
+  [data-sileo-toast][data-ready="true"][data-exiting="true"] {
+  transform: translateY(-3px) scale(0.985);
+}
+
+[data-sileo-viewport][data-position^="bottom"]
+  [data-sileo-toast][data-ready="true"][data-exiting="true"] {
+  transform: translateY(3px) scale(0.985);
+}
+
+/* Sonner Toast Styles — Sileo-like pill (40px tall), hug content up to 350px */
+[data-sonner-toaster] {
+  --width: fit-content;
+  --normal-width: fit-content;
+}
+
+/*
+ * Sonner positions the toaster with :where() (0 specificity) + a fixed --width box.
+ * Hug-width pills then park at left:0 of that box; on bottom-left / RTL that can sit
+ * flush against (or past) the viewport edge and clip the icon.
+ *
+ * Span an inset band instead, then pin the pill to the correct x-edge inside it.
+ */
+[data-sonner-toaster][data-x-position='left'],
+[data-sonner-toaster][data-x-position='right'] {
+  left: var(--offset-left, 1rem) !important;
+  right: var(--offset-right, 1rem) !important;
+  width: auto !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+
+[data-sonner-toaster][data-x-position='right'] [data-sonner-toast] {
+  left: auto !important;
+  right: 0 !important;
+  margin-inline-start: auto !important;
+}
+
+[data-sonner-toaster][data-x-position='left'] [data-sonner-toast] {
+  left: 0 !important;
+  right: auto !important;
+  margin-inline-end: auto !important;
+}
+
+[data-sonner-toaster][data-x-position='center'] [data-sonner-toast] {
+  /* Don't override transform — Sonner uses it for stack offset. */
+  left: 0 !important;
+  right: 0 !important;
+  margin-inline: auto !important;
+}
+
+@media (max-width: 600px) {
+  [data-sonner-toaster][data-x-position='left'],
+  [data-sonner-toaster][data-x-position='right'] {
+    left: var(--mobile-offset-left, 0.75rem) !important;
+    right: var(--mobile-offset-right, 0.75rem) !important;
+    width: auto !important;
+  }
+
+  /* Sonner’s mobile dir=rtl rule uses a negative left and pulls toasts off-screen. */
+  [data-sonner-toaster][dir='rtl'] {
+    left: var(--mobile-offset-left, 0.75rem) !important;
+  }
+}
+
+/*
+ * Sileo stock CSS pins left/right viewports at 0. Prefer a safe inset when the
+ * Toaster offset prop is absent; inline offset styles still win when present.
+ */
+[data-sileo-viewport][data-position$='left'] {
+  left: max(0.75rem, env(safe-area-inset-left, 0px));
+  right: auto;
+  max-width: min(var(--sileo-width, 340px), calc(100vw - 1.5rem));
+  overflow: visible;
+}
+
+[data-sileo-viewport][data-position$='right'] {
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  left: auto;
+  overflow: visible;
+}
+
+[data-sonner-toast] {
+  font-family: 'Estedad', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  background-color: hsl(var(--popover)) !important;
+  color: hsl(var(--popover-foreground)) !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  width: fit-content !important;
+  max-width: min(350px, calc(100vw - 2rem)) !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  gap: 10px !important;
+  box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.28) !important;
+}
+
+[data-sonner-toast][data-expanded='true'],
+[data-sonner-toast]:has([data-description]) {
+  min-height: 40px !important;
+  padding-block: 10px !important;
+  border-radius: 24px !important;
+  /* Longer copy can use the full Sileo width. */
+  width: min(350px, calc(100vw - 2rem)) !important;
+}
+
+
+[data-sonner-toast] [data-icon] {
+  order: -1;
+  /* Sonner defaults to 16×16 + justify-content:flex-start — glyph sits top-start
+     inside our larger circular badge. Force a centered square badge. */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  min-width: 1.5rem !important;
+  min-height: 1.5rem !important;
+  margin-inline: 0 !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+}
+
+[data-sonner-toast] [data-icon] > *,
+[data-sonner-toast] [data-icon] svg {
+  margin: 0 !important;
+  margin-inline: 0 !important;
+  display: block !important;
+  width: 0.875rem !important;
+  height: 0.875rem !important;
+  flex-shrink: 0 !important;
+}
+
+[data-sonner-toast] [data-title],
+[data-sonner-toast] [data-description] {
+  unicode-bidi: plaintext;
+}
+
+[data-sonner-toast] [data-title] {
+  color: hsl(var(--popover-foreground)) !important;
+  font-weight: 500;
+}
+
+[data-sonner-toast] [data-description] {
+  color: hsl(var(--popover-foreground)) !important;
+  opacity: 0.9;
+}
+
+[data-sonner-toast][data-type="success"] {
+  background-color: rgb(240 253 244) !important; /* green-50 */
+  color: rgb(21 128 61) !important; /* green-700 */
+}
+
+[data-sonner-toast][data-type="success"] [data-title] {
+  color: rgb(21 128 61) !important; /* green-700 */
+  font-weight: 600 !important;
+}
+
+[data-sonner-toast][data-type="success"] [data-description] {
+  color: rgb(20 83 45) !important; /* green-800 */
+  opacity: 0.95;
+}
+
+[data-sonner-toast][data-type="success"] svg {
+  color: rgb(34 197 94) !important; /* green-500 */
+}
+
+.dark [data-sonner-toast][data-type="success"] {
+  background-color: rgb(20 83 45 / 0.3) !important; /* green-900 with opacity */
+  color: rgb(134 239 172) !important; /* green-400 */
+}
+
+.dark [data-sonner-toast][data-type="success"] [data-title] {
+  color: rgb(134 239 172) !important; /* green-400 */
+  font-weight: 600 !important;
+}
+
+.dark [data-sonner-toast][data-type="success"] [data-description] {
+  color: rgb(167 243 208) !important; /* green-300 */
+  opacity: 0.95;
+}
+
+.dark [data-sonner-toast][data-type="success"] svg {
+  color: rgb(34 197 94) !important; /* green-500 */
+}
+
+[data-sonner-toast][data-type="error"] {
+  background-color: rgb(254 242 242) !important; /* red-50 */
+  color: rgb(185 28 28) !important; /* red-700 */
+}
+
+[data-sonner-toast][data-type="error"] [data-title] {
+  color: rgb(185 28 28) !important; /* red-700 */
+  font-weight: 600 !important;
+}
+
+[data-sonner-toast][data-type="error"] [data-description] {
+  color: rgb(153 27 27) !important; /* red-800 */
+  opacity: 0.95;
+}
+
+[data-sonner-toast][data-type="error"] svg {
+  color: rgb(220 38 38) !important; /* red-600 */
+}
+
+.dark [data-sonner-toast][data-type="error"] {
+  background-color: rgb(127 29 29 / 0.3) !important; /* red-900 with opacity */
+  color: rgb(248 113 113) !important; /* red-400 */
+}
+
+.dark [data-sonner-toast][data-type="error"] [data-title] {
+  color: rgb(248 113 113) !important; /* red-400 */
+  font-weight: 600 !important;
+}
+
+.dark [data-sonner-toast][data-type="error"] [data-description] {
+  color: rgb(252 165 165) !important; /* red-300 */
+  opacity: 0.95;
+}
+
+.dark [data-sonner-toast][data-type="error"] svg {
+  color: rgb(239 68 68) !important; /* red-500 */
+}
+
+[data-sonner-toast][data-type="info"] {
+  background-color: rgb(239 246 255) !important; /* blue-50 */
+  color: rgb(30 64 175) !important; /* blue-700 */
+}
+
+[data-sonner-toast][data-type="info"] [data-title] {
+  color: rgb(30 64 175) !important; /* blue-700 */
+  font-weight: 600 !important;
+}
+
+[data-sonner-toast][data-type="info"] [data-description] {
+  color: rgb(30 58 138) !important; /* blue-800 */
+  opacity: 0.95;
+}
+
+[data-sonner-toast][data-type="info"] svg {
+  color: rgb(59 130 246) !important; /* blue-500 */
+}
+
+.dark [data-sonner-toast][data-type="info"] {
+  background-color: rgb(30 58 138 / 0.3) !important; /* blue-900 with opacity */
+  color: rgb(147 197 253) !important; /* blue-300 */
+}
+
+.dark [data-sonner-toast][data-type="info"] [data-title] {
+  color: rgb(147 197 253) !important; /* blue-300 */
+  font-weight: 600 !important;
+}
+
+.dark [data-sonner-toast][data-type="info"] [data-description] {
+  color: rgb(191 219 254) !important; /* blue-200 */
+  opacity: 0.95;
+}
+
+.dark [data-sonner-toast][data-type="info"] svg {
+  color: rgb(59 130 246) !important; /* blue-500 */
+}
+
+[data-sonner-toast][data-type="warning"] {
+  background-color: rgb(255 251 235) !important; /* amber-50 */
+  color: rgb(146 64 14) !important; /* amber-700 */
+}
+
+[data-sonner-toast][data-type="warning"] [data-title] {
+  color: rgb(146 64 14) !important; /* amber-700 */
+  font-weight: 600 !important;
+}
+
+[data-sonner-toast][data-type="warning"] [data-description] {
+  color: rgb(120 53 15) !important; /* amber-800 */
+  opacity: 0.95;
+}
+
+[data-sonner-toast][data-type="warning"] svg {
+  color: rgb(251 191 36) !important; /* amber-400 */
+}
+
+.dark [data-sonner-toast][data-type="warning"] {
+  background-color: rgb(120 53 15 / 0.3) !important; /* amber-900 with opacity */
+  color: rgb(253 224 71) !important; /* amber-300 */
+}
+
+.dark [data-sonner-toast][data-type="warning"] [data-title] {
+  color: rgb(253 224 71) !important; /* amber-300 */
+  font-weight: 600 !important;
+}
+
+.dark [data-sonner-toast][data-type="warning"] [data-description] {
+  color: rgb(254 240 138) !important; /* amber-200 */
+  opacity: 0.95;
+}
+
+.dark [data-sonner-toast][data-type="warning"] svg {
+  color: rgb(251 191 36) !important; /* amber-400 */
+}
+
+/* General SVG color - should not override type-specific colors */
+[data-sonner-toast]:not([data-type="warning"]):not([data-type="error"]):not([data-type="success"]):not([data-type="info"]) svg {
+  color: hsl(var(--popover-foreground)) !important;
+}
+
+/* Dialog Styles - Ensure text is visible - SCOPED TO DIALOGS ONLY */
+/* Only apply colors to elements inside dialog content */
+[data-radix-dialog-content] {
+  color: hsl(var(--foreground));
+}
+
+/* Dialog titles - must be scoped to dialogs and specific */
+[data-radix-dialog-content] h2[data-radix-dialog-title],
+[role="dialog"] h2[data-radix-dialog-title],
+[data-radix-portal] [role="dialog"] h2[data-radix-dialog-title],
+[data-radix-dialog-content] [data-radix-dialog-title] {
+  color: #111827 !important; /* text-gray-900 equivalent */
+}
+
+/* Dialog title fix class - only when inside dialog content */
+[data-radix-dialog-content] .dialog-title-fix,
+[data-radix-dialog-content] h2.dialog-title-fix {
+  color: #111827 !important;
+}
+
+/* Dialog descriptions - must be scoped to dialogs and specific */
+[data-radix-dialog-content] p[data-radix-dialog-description],
+[data-radix-dialog-content] [data-radix-dialog-description],
+[role="dialog"] p[data-radix-dialog-description],
+[role="dialog"] [data-radix-dialog-description] {
+  color: #6B7280 !important; /* text-gray-500 equivalent */
+  /* text-sm line-height alone clips Estedad Persian/Arabic descenders under overflow parents */
+  line-height: 1.5;
+}
+
+[role="dialog"] button[aria-label="Close"],
+[role="dialog"] [data-radix-dialog-close] {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+[role="dialog"] button[aria-label="Close"]:hover,
+[role="dialog"] [data-radix-dialog-close]:hover {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Odometer Styles - Ensure text is visible */
+.odometer,
+.odometer.odometer-auto-theme,
+.odometer.odometer-theme-minimal {
+  color: #111827 !important; /* text-gray-900 */
+}
+
+.odometer .odometer-digit,
+.odometer .odometer-digit .odometer-value,
+.odometer .odometer-digit .odometer-ribbon,
+.odometer .odometer-digit .odometer-ribbon-inner {
+  color: #111827 !important; /* text-gray-900 */
+}
+
+.odometer .odometer-digit .odometer-value {
+  color: #111827 !important; /* text-gray-900 */
+}
+
+/* Number Input Steppers - Chevron-only design, no background */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Webkit number input steppers - clean chevrons only */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.7;
+  height: 20px;
+  width: 20px;
+  cursor: pointer;
+  margin-right: 4px;
+  background: transparent !important;
+  background-color: transparent !important;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Make chevrons more visible on hover */
+input[type="number"]:hover::-webkit-inner-spin-button,
+input[type="number"]:hover::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* Style chevrons only - subtle gray, no background */
+input[type="number"]::-webkit-inner-spin-button {
+  filter: brightness(0) saturate(100%) invert(50%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(90%);
+  background-image: none !important;
+}
+
+input[type="number"]::-webkit-inner-spin-button:hover {
+  filter: brightness(0) saturate(100%) invert(30%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+}
+
+/* Custom Checkbox Styles */
+.custom-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid hsl(var(--border));
+  border-radius: 0.25rem;
+  background-color: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.custom-checkbox:hover {
+  border-color: hsl(var(--primary));
+}
+
+.custom-checkbox:checked {
+  background-color: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+}
+
+.custom-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 0.25rem;
+  height: 0.5rem;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+}
+
+/* Remove browser autofill background colors - works for all inputs globally */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+  -webkit-text-fill-color: hsl(var(--foreground)) !important;
+  box-shadow: 0 0 0px 1000px white inset !important;
+  caret-color: hsl(var(--foreground)) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Dark mode autofill styles */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active,
+.dark textarea:-webkit-autofill,
+.dark textarea:-webkit-autofill:hover,
+.dark textarea:-webkit-autofill:focus,
+.dark textarea:-webkit-autofill:active,
+.dark select:-webkit-autofill,
+.dark select:-webkit-autofill:hover,
+.dark select:-webkit-autofill:focus,
+.dark select:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px hsl(var(--background)) inset !important;
+  -webkit-text-fill-color: hsl(var(--foreground)) !important;
+  box-shadow: 0 0 0px 1000px hsl(var(--background)) inset !important;
+  caret-color: hsl(var(--foreground)) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Glass auth inputs: match pill shell so autofill fills the whole field */
+input.bg-transparent:-webkit-autofill,
+input.bg-transparent:-webkit-autofill:hover,
+input.bg-transparent:-webkit-autofill:focus,
+input.bg-transparent:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+  box-shadow: 0 0 0px 1000px white inset !important;
+  background-color: white !important;
+}
+
+.dark input.bg-transparent:-webkit-autofill,
+.dark input.bg-transparent:-webkit-autofill:hover,
+.dark input.bg-transparent:-webkit-autofill:focus,
+.dark input.bg-transparent:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px rgb(30 41 59) inset !important;
+  box-shadow: 0 0 0px 1000px rgb(30 41 59) inset !important;
+  background-color: rgb(30 41 59) !important;
+}
+
+/*
+ * Shimmer for sparse one-off overlays (e.g. AI image placeholders) — not Skeleton bones.
+ * Prefer opacity pulse on Skeleton; many translateX shimmers cause loading-screen jank.
+ */
+@keyframes shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* Kanban drop feedback: two clear violet pulses */
+@keyframes kanbanDropPulse {
+  0% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+  }
+  50% {
+    background-color: rgba(139, 92, 246, 0.16);
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+  }
+}
+
+.dark .kanban-drop-pulse {
+  animation: kanbanDropPulse 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2;
+  background-color: rgba(139, 92, 246, 0.18);
+}
+
+.kanban-drop-pulse {
+  animation: kanbanDropPulse 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2;
+  border-radius: 0.75rem; /* Match Tailwind rounded-xl used by KanbanCard */
+}
+
+@keyframes barcodePulse {
+  0% {
+    background-color: transparent;
+  }
+  20% {
+    background-color: rgba(139, 92, 246, 0.18);
+  }
+  60% {
+    background-color: rgba(139, 92, 246, 0.12);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-barcode-pulse {
+  animation: barcodePulse 1.1s ease-out forwards;
+}
+
+.dark .animate-barcode-pulse {
+  animation: barcodePulse 1.1s ease-out forwards;
+}
+
+@keyframes realtimeNewItemGlow {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(139, 92, 246, 0.42),
+      inset 3px 0 0 0 rgb(139, 92, 246);
+    background-color: rgba(139, 92, 246, 0.14);
+    transform: translateY(2px);
+  }
+  35% {
+    box-shadow:
+      0 0 0 4px rgba(139, 92, 246, 0.18),
+      inset 3px 0 0 0 rgb(167, 139, 250);
+    background-color: rgba(139, 92, 246, 0.08);
+    transform: translateY(0);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(139, 92, 246, 0),
+      inset 3px 0 0 0 transparent;
+    background-color: transparent;
+    transform: translateY(0);
+  }
+}
+
+.animate-realtime-new-item {
+  animation: realtimeNewItemGlow 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes realtimeNewItemBadge {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.96);
+  }
+}
+
+.animate-realtime-new-item-badge {
+  animation: realtimeNewItemBadge 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dark .animate-realtime-new-item {
+  animation: realtimeNewItemGlow 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes voice-eq-bar {
+  0% {
+    transform: scaleY(0.35);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* KaTeX Math Rendering Styles */
+.katex {
+  font-size: 1.1em;
+}
+
+.katex-display {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-block: 1em;
+  margin-inline: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+/* Rehype LTR host for display math — full-width row, formula centered */
+.katex-display-host,
+span[dir='ltr']:has(> .katex-display),
+div[dir='ltr']:has(> .katex-display) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-block: 1em;
+  overflow-x: auto;
+}
+
+.katex-display-host > .katex-display,
+span[dir='ltr']:has(> .katex-display) > .katex-display,
+div[dir='ltr']:has(> .katex-display) > .katex-display {
+  margin-block: 0;
+  margin-inline: auto;
+}
+
+.katex-inline-host {
+  display: inline-block;
+}
+
+/* Dark mode support for KaTeX */
+.dark .katex {
+  color: hsl(var(--foreground));
+}
+
+.dark .katex .base {
+  color: hsl(var(--foreground));
+}
+
+.dark .katex .mord {
+  color: hsl(var(--foreground));
+}
+
+/* Ensure math formulas are readable in prose */
+.prose .katex {
+  color: inherit;
+}
+
+.prose .katex-display {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-block: 1.5em;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.prose .katex-display-host,
+.prose div[dir='ltr']:has(> .katex-display) {
+  width: 100%;
+}
+
+/* Formula Details dialog — field labels in math notation use app sans (Estedad) */
+.formula-details-formula,
+.formula-details-math {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.formula-details-math .katex {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  max-width: 100%;
+  white-space: normal !important;
+}
+
+.formula-details-math .katex-display,
+.formula-details-math .katex-html {
+  max-width: 100%;
+  white-space: normal !important;
+}
+
+.formula-details-math .katex .base {
+  max-width: 100%;
+  white-space: normal !important;
+  display: inline !important;
+}
+
+.formula-details-math .katex .text,
+.formula-details-math .katex .mord.text {
+  font-family: 'Estedad', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ccmp" 1, "rlig" 1, "locl" 1;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Keep markdown viewer content inside container: wrap long words and avoid overflow */
+.prose {
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+  min-width: 0;
+  max-width: 100%;
+}
+.prose p,
+.prose li,
+.prose td,
+.prose th,
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6,
+.prose blockquote,
+.prose code:not(pre code) {
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* MarkdownViewer: hard-newline rows use first-strong direction; text-align follows dir */
+article.prose :is(p, li, h1, h2, h3, h4, h5, h6, blockquote) {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/* Forced LTR/RTL override from toolbox — beat plaintext + first-word detection */
+article.prose[data-md-dir-forced='rtl'] :is(p, li, h1, h2, h3, h4, h5, h6, blockquote),
+article.prose[data-md-dir-forced='rtl'] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: embed !important;
+}
+article.prose[data-md-dir-forced='ltr'] :is(p, li, h1, h2, h3, h4, h5, h6, blockquote),
+article.prose[data-md-dir-forced='ltr'] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: embed !important;
+}
+
+/* RTL blockquotes: keep text clear of accent border + end edge under overflow-x-clip */
+.prose blockquote {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: visible;
+}
+.prose blockquote > div {
+  padding-inline: 1rem !important;
+}
+
+/* Infographic embeds: app sans stack + Persian shaping (matches body / prose) */
+.markdown-infographic-wrap {
+  font-family: 'Estedad', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ccmp" 1, "rlig" 1, "locl" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.markdown-infographic-wrap svg text {
+  font-family: 'Estedad', system-ui, sans-serif;
+}
+
+/*
+ * Webpage dark surfaces: AntV templates often bake dark-grey label colors that
+ * survive theme blocks. Force readable light text on dark host bands.
+ */
+.infographic-surface-dark .markdown-infographic-wrap foreignObject span,
+.infographic-surface-dark .markdown-infographic-wrap foreignObject div {
+  color: #f8fafc !important;
+}
+.infographic-surface-dark .markdown-infographic-wrap svg text,
+.infographic-surface-dark .markdown-infographic-wrap svg tspan {
+  fill: #f8fafc !important;
+}
+
+/* RTL labels inside AntV foreignObject text (marked after render) */
+foreignObject span[data-gradian-rtl] {
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+
+/* Bounded embed viewport: same responsive layout as standalone InfographicRenderer */
+.infographic-fit-viewport .markdown-infographic-wrap > div {
+  width: 100%;
+}
+
+/* React Day Picker: readable day cells, range start left-rounded only, range end right-rounded only */
+.rdp-root {
+  --rdp-accent-color: rgb(139 92 246); /* violet-500 */
+  --rdp-accent-background-color: rgb(245 243 255); /* violet-50 */
+  --rdp-day_button-border-radius: 0.375rem !important;
+  --rdp-day-width: 2.25rem !important;
+  --rdp-day-height: 2.25rem !important;
+  --rdp-day_button-width: 2.25rem !important;
+  --rdp-day_button-height: 2.25rem !important;
+}
+.dark .rdp-root {
+  --rdp-accent-color: rgb(167 139 250); /* violet-400 */
+  --rdp-accent-background-color: rgb(46 16 101); /* violet-900/80 */
+}
+.rdp-range_start .rdp-day_button {
+  border-top-left-radius: 0.375rem !important;
+  border-bottom-left-radius: 0.375rem !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+.rdp-range_end .rdp-day_button {
+  border-top-right-radius: 0.375rem !important;
+  border-bottom-right-radius: 0.375rem !important;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+.rdp-root[dir="rtl"] .rdp-range_start .rdp-day_button {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-top-right-radius: 0.375rem !important;
+  border-bottom-right-radius: 0.375rem !important;
+}
+.rdp-root[dir="rtl"] .rdp-range_end .rdp-day_button {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  border-top-left-radius: 0.375rem !important;
+  border-bottom-left-radius: 0.375rem !important;
+}
+
+/*
+ * Apache ECharts default HTML tooltip markers use full border-radius (circles).
+ * Match dashboard legend: subtle rounded squares (same fingerprint as echarts/lib/util/format getTooltipMarker).
+ */
+span[style*='margin-right:4px'][style*='border-radius:10px;width:10px;height:10px;background-color'] {
+  border-radius: 2px !important;
+}
+span[style*='vertical-align:middle'][style*='border-radius:4px;width:4px;height:4px;background-color'] {
+  border-radius: 1px !important;
+}
+
+/* Never show box-shadows in print output */
+@page {
+  size: auto;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .app-shell-sidebar,
+  .app-shell-mobile-sidebar,
+  .app-shell-mobile-sidebar-backdrop,
+  .app-shell-header,
+  .app-shell-view-as,
+  .app-shell-page-actions,
+  .app-shell-footer,
+  .app-shell-go-to-top {
+    display: none !important;
+  }
+
+  .app-shell-root,
+  .app-shell-main-column,
+  [data-scroll-container='main-content'],
+  [data-scroll-container='main-content'] > div {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .app-shell-root {
+    background: #ffffff !important;
+  }
+
+  .app-shell-main-column {
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    transform: none !important;
+    position: static !important;
+  }
+
+  [data-scroll-container='main-content'] {
+    background: #ffffff !important;
+    background-image: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    transform: none !important;
+  }
+
+  [data-scroll-container='main-content'] > div {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  .survey-response-print {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .survey-response-print > div {
+    width: 100% !important;
+    max-width: 48rem !important;
+    margin-inline: auto !important;
+    padding: 0 !important;
+  }
+
+  .survey-response-print article {
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  .survey-response-print .survey-response-hero {
+    padding-inline: 0 !important;
+    padding-block: 0 6mm !important;
+  }
+
+  .survey-response-print ol {
+    padding-inline: 0 !important;
+    padding-block: 4mm 0 !important;
+  }
+
+  .survey-response-print .survey-response-hero dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .survey-response-print .survey-response-hero {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    border-bottom: 1pt solid #e2e8f0 !important;
+  }
+
+  .survey-response-print .survey-response-hero > [aria-hidden] {
+    display: none !important;
+  }
+
+  .survey-response-print .survey-response-hero [class*='text-white'] {
+    color: #64748b !important;
+  }
+
+  .survey-response-print .survey-response-hero h1,
+  .survey-response-print .survey-response-hero dd,
+  .survey-response-print .survey-response-hero dt {
+    color: #0f172a !important;
+  }
+
+  .survey-response-print .survey-response-question {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .survey-response-print .survey-respondent-badge [data-slot='avatar-user'] [class*='bg-white/20'] {
+    background-color: #7c3aed !important;
+    color: #ffffff !important;
+    border-color: #6d28d9 !important;
+  }
+
+  [data-sonner-toaster],
+  [data-sonner-toast] {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+  }
+
+  .gradian-print-shell,
+  .gradian-print-shell .gradian-print-content,
+  .gradian-print-shell .gradian-schema-print {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+  }
+
+  .gradian-print-content .gradian-schema-print table:not(.print-sop-header) thead,
+  .gradian-print-content .gradian-schema-print table:not(.print-sop-header) thead tr,
+  .gradian-print-content .gradian-schema-print table:not(.print-sop-header) thead th {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  .gradian-print-content .gradian-schema-print table:not(.print-sop-header) tbody tr {
+    background-color: transparent !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  .gradian-print-content .gradian-schema-print table:not(.print-sop-header) tbody tr:nth-child(even) {
+    background-color: transparent !important;
+  }
+
+  .gradian-print-content .gradian-schema-print table:not(.print-sop-header) tbody td {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  /* Zebra for body tables only — SOP header title row must stay white. */
+  .gradian-print-content .gradian-schema-print table:not(.print-sop-header) tbody tr:nth-child(even) > td {
+    background-color: #f8fafc !important;
+  }
+
+  .gradian-print-content .gradian-schema-print table:not(.print-sop-header) tbody th {
+    background-color: #f1f5f9 !important;
+    color: #334155 !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  .gradian-print-content .gradian-schema-print table.print-sop-header tbody tr,
+  .gradian-print-content .gradian-schema-print table.print-sop-header tbody tr > td {
+    background-color: #ffffff !important;
+  }
+
+  .gradian-print-content .gradian-schema-print .schema-print-table-shell table th[scope="row"] {
+    background-color: #f1f5f9 !important;
+    color: #334155 !important;
+  }
+
+  .gradian-print-shell .schema-print-table-shell {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  .gradian-print-shell .gradian-schema-print .print-doc-header {
+    border-color: #e2e8f0 !important;
+  }
+
+  .gradian-print-shell .gradian-schema-print .print-doc-header p {
+    color: #475569 !important;
+  }
+
+  .code-viewer-print-highlight,
+  .code-viewer-print-highlight pre,
+  .code-viewer-print-highlight code {
+    max-width: 100% !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-x: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .gradian-print-shell .gradian-schema-print .prose {
+    color: #0f172a !important;
+    --tw-prose-body: #334155;
+    --tw-prose-headings: #0f172a;
+    --tw-prose-links: #6d28d9;
+    --tw-prose-bold: #0f172a;
+    --tw-prose-counters: #64748b;
+    --tw-prose-bullets: #cbd5e1;
+    --tw-prose-hr: #e2e8f0;
+    --tw-prose-quotes: #0f172a;
+    --tw-prose-quote-borders: #e2e8f0;
+    --tw-prose-captions: #64748b;
+    --tw-prose-code: #0f172a;
+    --tw-prose-pre-code: #e2e8f0;
+    --tw-prose-pre-bg: #0f172a;
+    --tw-prose-th-borders: #e2e8f0;
+    --tw-prose-td-borders: #e2e8f0;
+  }
+}
+
+/*
+ * Print routes: dark mode screen preview (browser print stays light via @media print).
+ * True charcoal — match `.dark` theme tokens. Never slate navy (#1e293b / #0f172a).
+ */
+.dark .gradian-print-shell .gradian-print-content {
+  background-color: #1a1a1a;
+  color: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .gradian-print-shell .gradian-schema-print {
+  color: #f4f4f5;
+}
+
+.dark .gradian-print-shell .gradian-schema-print h1,
+.dark .gradian-print-shell .gradian-schema-print h2,
+.dark .gradian-print-shell .gradian-schema-print h3 {
+  color: #fafafa;
+}
+
+.dark .gradian-print-shell .gradian-schema-print header {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .gradian-print-shell .gradian-schema-print header p {
+  color: #a1a1aa;
+}
+
+.dark .gradian-print-shell .gradian-schema-print section > .space-y-1 > p {
+  color: #a1a1aa;
+}
+
+.dark .gradian-print-shell .gradian-schema-print .print-doc-header {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .gradian-print-shell .schema-print-table-shell {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .gradian-print-shell .schema-print-table-shell table thead,
+.dark .gradian-print-shell .schema-print-table-shell table thead tr,
+.dark .gradian-print-shell .schema-print-table-shell table thead th {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #d4d4d8;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark .gradian-print-shell .schema-print-table-shell table tbody tr {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark .gradian-print-shell .schema-print-table-shell table tbody tr:nth-child(even) {
+  background-color: transparent;
+}
+
+/* Soft value cells — minimal zebra only */
+.dark .gradian-print-shell .schema-print-table-shell table tbody td {
+  background-color: transparent;
+  color: #e4e4e7;
+  border-color: rgba(255, 255, 255, 0.05);
+  text-align: start;
+}
+
+.dark .gradian-print-shell .schema-print-table-shell table tbody tr:nth-child(even) > td {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Soft label rail — one muted tone */
+.dark .gradian-print-shell .schema-print-table-shell table tbody th,
+.dark .gradian-print-shell .schema-print-table-shell table th[scope="row"] {
+  width: 22%;
+  max-width: 11rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #a1a1aa;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.gradian-print-shell .schema-print-table-shell table th[scope="row"] {
+  width: 22%;
+  max-width: 11rem;
+  text-align: start;
+}
+
+.gradian-print-shell .schema-print-table-shell table th,
+.gradian-print-shell .schema-print-table-shell table tbody td {
+  text-align: start;
+}
+
+.gradian-print-shell .schema-print-table-shell table tbody td > .print-field-value-start,
+.gradian-print-shell .print-field-value-start,
+.gradian-print-shell .print-system-field,
+.gradian-print-shell .print-scalar-field {
+  text-align: start;
+}
+
+.gradian-print-shell .schema-print-table-shell table tbody td > .print-field-value-start > *:not(div):not(table) {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  text-align: start;
+}
+
+.gradian-print-shell .schema-print-table-shell table tbody td > .print-key-value-block,
+.gradian-print-shell .schema-print-table-shell table tbody td > .print-key-value-block > *,
+.gradian-print-shell .print-key-value-block {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  text-align: start;
+}
+
+.gradian-print-shell .schema-print-table-shell table tbody td > .print-key-value-block table,
+.gradian-print-shell .print-key-value-block table {
+  width: 100%;
+}
+
+.gradian-print-shell .print-key-value-block table th,
+.gradian-print-shell .print-key-value-block table td {
+  text-align: start !important;
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact-show {
+  visibility: hidden;
+  display: none !important;
+}
+
+/* AI thinking / session trace (gradian-ui/ai/trace) */
+:root {
+  --thinking-ink: #0f172a;
+  --thinking-ink-2: #334155;
+  --thinking-ink-3: #94a3b8;
+  --thinking-line: #e2e8f0;
+  --thinking-line-strong: #cbd5e1;
+  --thinking-hover: rgb(241 245 249 / 0.9);
+  --thinking-inset: #f1f5f9;
+  --thinking-accent: #64748b;
+  --thinking-orange: #ea580c;
+  --thinking-green: #16a34a;
+  --thinking-red: #dc2626;
+}
+
+.dark {
+  --thinking-ink: #f8fafc;
+  --thinking-ink-2: #cbd5e1;
+  --thinking-ink-3: #64748b;
+  --thinking-line: #334155;
+  --thinking-line-strong: #475569;
+  --thinking-hover: rgb(30 41 59 / 0.8);
+  --thinking-inset: #1e293b;
+  --thinking-accent: #94a3b8;
+  --thinking-orange: #fb923c;
+  --thinking-green: #4ade80;
+  --thinking-red: #f87171;
+}
+
+@keyframes thinking-shimmer-text {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes thinking-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes thinking-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.thinking-shimmer-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--thinking-ink-3, #94a3b8) 35%,
+    var(--thinking-ink, #0f172a) 50%,
+    var(--thinking-ink-3, #94a3b8) 65%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: thinking-shimmer-text 1.4s linear infinite;
+}
+
+[dir='rtl'] .thinking-shimmer-text {
+  animation-direction: reverse;
+}
+
+.thinking-fade-up {
+  animation: thinking-fade-up 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.thinking-fade-in {
+  animation: thinking-fade-in 350ms ease-out both;
+}
+
+@keyframes thinking-tool-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes thinking-tool-icon-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(139 92 246 / 0.18);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 4px rgb(139 92 246 / 0.08);
+  }
+}
+
+@keyframes thinking-tool-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes thinking-tool-border-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes thinking-progress-indeterminate {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+.thinking-tool-enter {
+  animation: thinking-tool-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.thinking-tool-icon-pulse {
+  animation: thinking-tool-icon-pulse 1.8s ease-in-out infinite;
+}
+
+.thinking-tool-orbit {
+  border: 1.5px solid transparent;
+  border-top-color: rgb(139 92 246 / 0.55);
+  border-right-color: rgb(139 92 246 / 0.15);
+  animation: thinking-tool-orbit 1.1s linear infinite;
+}
+
+.thinking-tool-row-active {
+  box-shadow: inset 0 0 0 1px rgb(139 92 246 / 0.12);
+}
+
+.thinking-tool-border-glow {
+  animation: thinking-tool-border-glow 2s ease-in-out infinite;
+  mask-image: linear-gradient(#fff, #fff);
+  mask-composite: exclude;
+  padding: 1px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+}
+
+.thinking-progress-indeterminate {
+  animation: thinking-progress-indeterminate 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes thinking-search-radar {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.thinking-search-radar {
+  border: 1.5px solid rgb(14 165 233 / 0.45);
+  animation: thinking-search-radar 1.6s ease-out infinite;
+}
+
+.thinking-search-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(237 233 254 / 0.7) 0%,
+    rgb(196 181 253 / 0.95) 45%,
+    rgb(237 233 254 / 0.7) 100%
+  );
+  background-size: 200% 100%;
+  animation: thinking-shimmer-text 1.5s linear infinite;
+}
+
+.dark .thinking-search-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(76 29 149 / 0.35) 0%,
+    rgb(109 40 217 / 0.55) 45%,
+    rgb(76 29 149 / 0.35) 100%
+  );
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking-tool-enter,
+  .thinking-tool-icon-pulse,
+  .thinking-tool-orbit,
+  .thinking-tool-border-glow,
+  .thinking-progress-indeterminate,
+  .thinking-shimmer-text,
+  .thinking-search-radar,
+  .thinking-search-shimmer {
+    animation: none !important;
+  }
+
+  .thinking-tool-row-active {
+    box-shadow: inset 0 0 0 1px rgb(139 92 246 / 0.25);
+  }
+}
+
+/* Mega / EventCalendar month view: chips ease into cells (two-line lanes). */
+@keyframes ec-month-chip-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-slot='event-calendar-event'][data-view='month']:not([data-dragging]):not([data-preview]) {
+  animation: ec-month-chip-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--ec-chip-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='event-calendar-event'][data-view='month'] {
+    animation: none !important;
+  }
+}
+
+/* Company/tenant menus: match the select. Popper wrapper otherwise grows to max-content. */
+[data-radix-popper-content-wrapper]:has([data-match-trigger-width]) {
+  width: var(--radix-popper-anchor-width) !important;
+  min-width: var(--radix-popper-anchor-width) !important;
+  max-width: var(--radix-popper-anchor-width) !important;
+}

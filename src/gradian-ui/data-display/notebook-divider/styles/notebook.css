@@ -1,0 +1,978 @@
+/* CSS 3D flip book — inspired by fchavonet/creative_coding-flip_book */
+
+.notebook-explorer {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  --notebook-paper: hsl(var(--card));
+  --notebook-paper-ink: hsl(var(--foreground));
+  --notebook-paper-muted: hsl(var(--muted-foreground));
+  --notebook-ruled: hsl(var(--primary) / 0.12);
+  --notebook-stack-line: hsl(var(--border));
+  --notebook-cover: hsl(var(--primary));
+  --notebook-cover-dark: color-mix(in srgb, hsl(var(--primary)) 72%, #0f172a);
+  --notebook-spine: color-mix(in srgb, hsl(var(--primary)) 55%, #0f172a);
+  --notebook-shadow: transparent;
+  --notebook-open-btn-bg: hsl(var(--primary));
+  --notebook-open-btn-fg: hsl(var(--primary-foreground));
+  --notebook-open-btn-hover: color-mix(in srgb, hsl(var(--primary)) 88%, #fff);
+  --notebook-tab-base: hsl(var(--secondary));
+  --notebook-tab-ink: hsl(var(--foreground));
+  --notebook-card-bg: hsl(var(--card));
+  --notebook-card-border: hsl(var(--border));
+  --notebook-card-shadow: transparent;
+  --notebook-gutter: hsl(var(--foreground) / 0.08);
+  --flip-duration: 0.85s;
+  --flip-ease: cubic-bezier(0.4, 0.05, 0.2, 1);
+  /* Type rail hangs outside the card — reserve layout space, don't clip */
+  --tabs-rail: 8.25rem;
+  --tabs-rail-collapsed: 3.35rem;
+  --tabs-width: 8.25rem;
+  --tabs-width-collapsed: 3.15rem;
+  --tabs-overlap: 0.15rem;
+  --tabs-gap: 0.35rem;
+  /* Equal outer gutters; rail reserved on physical right */
+  padding-left: var(--tabs-gap);
+  padding-right: calc(var(--tabs-rail) + var(--tabs-gap));
+  padding-top: 0;
+  padding-bottom: 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  color: var(--notebook-paper-ink);
+}
+
+/* Rounded card — fills the page shell (height comes from the page wrapper) */
+.notebook-panel {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  overflow: visible;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1.25rem;
+  background: hsl(var(--card));
+}
+
+.notebook-panel__stage {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: visible;
+  border-radius: 0 0 1.25rem 1.25rem;
+  /* Cool app canvas — avoid warm/brown fills */
+  background: hsl(var(--secondary));
+}
+
+.dark .notebook-explorer {
+  --notebook-open-btn-hover: color-mix(in srgb, hsl(var(--primary)) 80%, #fff);
+}
+
+.notebook-explorer--immersive {
+  border-radius: 0;
+}
+
+.notebook-explorer--reduced-motion {
+  --flip-duration: 0.01s;
+}
+
+.notebook-chrome {
+  position: relative;
+  z-index: 20;
+  margin: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  box-shadow: none;
+  background: hsl(var(--card));
+  opacity: 1;
+  overflow: hidden;
+}
+
+.notebook-chrome__schema .space-y-2 {
+  margin: 0;
+}
+
+.notebook-stage {
+  box-sizing: border-box;
+  container-type: size;
+  container-name: notebook-stage;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  /* Definite size so cqw/cqh resolve; fills parent when parent has height */
+  height: 100%;
+  min-height: 0;
+  /* Equal L/R; tight top so book sits closer to chrome */
+  padding: 0.15rem 0.5rem 0.35rem;
+  perspective: 2200px;
+  overflow: visible;
+}
+
+.flip-book {
+  /*
+   * Size is set in px by FlipBook ResizeObserver (--book-w / --book-h)
+   * so the cover/spread always fills the stage free area.
+   */
+  --book-w: 480px;
+  --book-h: 640px;
+  width: var(--book-w);
+  height: var(--book-h);
+  max-width: 100%;
+  max-height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-duration) var(--flip-ease);
+}
+
+.flip-book--open {
+  /* Nudge open spread; keep right edge near panel so rail stays outside */
+  transform: translateX(calc(var(--book-w) * 0.42));
+}
+
+.flip-book__back {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 12px 4px;
+  background: linear-gradient(90deg, var(--notebook-spine) 0 10px, var(--notebook-cover) 10px);
+  box-shadow: none;
+  z-index: 0;
+}
+
+.flip-book__stack {
+  position: absolute;
+  top: 10px;
+  left: 2px;
+  width: calc(100% - 10px);
+  height: calc(100% - 20px);
+  border-radius: 0 8px 8px 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--notebook-stack-line) 0 1px,
+      transparent 1px 3px
+    ),
+    var(--notebook-paper);
+  box-shadow: inset -2px 0 6px var(--notebook-gutter);
+  z-index: 1;
+}
+
+/*
+ * Type dividers — FloatingSidebar-style floating rail (border + soft panel)
+ * with pastel index pills tucked under / beside the cover.
+ */
+.flip-book__tabs {
+  position: absolute;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  /* hang off the right; small overlap so cover clips the left edge */
+  right: calc(-1 * (var(--tabs-width) - var(--tabs-overlap)));
+  width: var(--tabs-width);
+  max-height: 96%;
+  z-index: 5; /* below cover (40) / sheets — emerges from behind */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3rem;
+  pointer-events: auto;
+  padding: 0.45rem;
+  border-radius: 1.65rem 1.65rem 1.35rem 1.35rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(247, 248, 250, 0.98);
+  box-shadow: none;
+  overflow-x: clip;
+  overflow-y: visible;
+  transition:
+    width 0.2s ease,
+    right 0.2s ease,
+    padding 0.2s ease;
+}
+
+.dark .flip-book__tabs {
+  border-color: rgba(51, 65, 85, 0.9);
+  background: rgba(2, 6, 23, 0.98);
+  box-shadow: none;
+}
+
+.flip-book__tabs-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  width: 100%;
+  border-radius: 999px;
+}
+
+.flip-book__tabs.is-collapsed .flip-book__tabs-header {
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.flip-book__tabs-toggle,
+.flip-book__tabs-home {
+  align-self: center;
+}
+
+.flip-book__tabs-list {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0.28rem;
+  padding-bottom: 0.15rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-contain: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.flip-book__tabs-list::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Tooltip wrappers must fill rail width so pills stay aligned */
+.flip-book__tabs-list > * {
+  display: block;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.flip-book__tabs.is-collapsed {
+  /* sit snug beside the page — tiny gap, no clip */
+  width: var(--tabs-width-collapsed);
+  right: calc(-1 * var(--tabs-width-collapsed) - var(--tabs-gap));
+  padding: 0.3rem;
+  align-items: center;
+  overflow-x: clip;
+  overflow-y: hidden;
+}
+
+.flip-book__tabs.is-collapsed .flip-book__tabs-list {
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Radix TooltipTrigger wrappers — keep icons centered in the rail */
+.flip-book__tabs.is-collapsed .flip-book__tabs-list > * {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+.flip-book__tabs.is-collapsed .flip-book__tab {
+  /* fit inside rail content box (width − padding − border) */
+  width: 2rem;
+  min-width: 2rem;
+  max-width: min(2rem, 100%);
+  height: 2rem;
+  min-height: 2rem;
+  max-height: 2rem;
+  margin-inline: auto;
+  padding: 0;
+  justify-content: center;
+  border-radius: 999px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.flip-book__tabs.is-collapsed .flip-book__tab-body {
+  width: 100%;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Collapsed: no translateX peek — that skews the icon column */
+.flip-book__tabs.is-collapsed .flip-book__tab:hover:not(:disabled),
+.flip-book__tabs.is-collapsed .flip-book__tab:focus-visible {
+  transform: scale(1.06);
+}
+
+.flip-book__tabs.is-collapsed .flip-book__tab.is-active {
+  transform: scale(1.08);
+}
+
+.flip-book__tab-dot {
+  display: inline-block;
+  height: 0.45rem;
+  width: 0.45rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+  order: 2;
+}
+
+.notebook-stage--tabs-collapsed {
+  --tabs-rail: var(--tabs-rail-collapsed);
+  --tabs-width: var(--tabs-width-collapsed);
+}
+
+.notebook-explorer:has(.notebook-stage--tabs-collapsed) {
+  padding-left: var(--tabs-gap);
+  padding-right: calc(var(--tabs-rail-collapsed) + var(--tabs-gap));
+}
+
+.flip-book--tabs-collapsed.flip-book--open .flip-book__tabs,
+.flip-book--tabs-collapsed .flip-book__tabs.is-collapsed {
+  right: calc(-1 * var(--tabs-width-collapsed) - var(--tabs-gap));
+}
+
+/*
+ * When open, hang just outside the page (tight gap to dividers).
+ * Closed: slight tuck under the cover edge.
+ */
+.flip-book--open .flip-book__tabs {
+  z-index: 36;
+  right: calc(-1 * var(--tabs-width) - var(--tabs-gap));
+}
+
+.flip-book__tab {
+  --tab-color: #94a3b8;
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.15rem;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0.4rem 0.45rem;
+  border: 0;
+  border-radius: 0.65rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--tab-color) 78%, #fff) 0%,
+    var(--tab-color) 55%,
+    color-mix(in srgb, var(--tab-color) 88%, #94a3b8) 100%
+  );
+  box-shadow: none;
+  cursor: pointer;
+  /* Dark ink on pastel pills */
+  color: #334155;
+  transition: filter 0.16s ease;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.flip-book__tab:hover:not(:disabled),
+.flip-book__tab:focus-visible {
+  filter: brightness(1.06);
+  box-shadow: none;
+  outline: none;
+  z-index: 2;
+}
+
+.flip-book__tab.is-active {
+  filter: brightness(1.1);
+  box-shadow: none;
+  z-index: 3;
+}
+
+.flip-book__tab:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.flip-book__tab-body {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  min-width: 0;
+  width: 100%;
+  color: inherit;
+  /* Layout locked LTR; label uses dir=auto for script */
+  direction: ltr;
+}
+
+.flip-book__tab-icon {
+  display: inline-flex;
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+  order: 2;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.88;
+  color: inherit;
+}
+
+.flip-book__tab-label {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  order: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  padding-block: 0.1em;
+  /* start follows label dir — RTL text hugs the icon on the right */
+  text-align: start;
+}
+
+.flip-book__sheet,
+.flip-book__cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition:
+    transform var(--flip-duration) var(--flip-ease),
+    z-index 0s linear calc(var(--flip-duration) * 0.45);
+}
+
+.flip-book__cover {
+  z-index: 40;
+  cursor: pointer;
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: none;
+}
+
+.flip-book--open .flip-book__cover {
+  transform: rotateY(-178deg);
+  z-index: 1;
+  box-shadow: none;
+}
+
+.flip-book__cover-face,
+.flip-book__cover-back,
+.flip-book__face,
+.flip-book__face-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px 14px 14px 4px;
+  overflow: hidden;
+}
+
+.flip-book__cover-face {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--notebook-cover) 85%, #fff) 0%,
+    var(--notebook-cover) 42%,
+    var(--notebook-cover-dark) 100%
+  );
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.75rem 1.5rem;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.dark .flip-book__cover-face {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--notebook-cover) 70%, #0c0a09) 0%,
+    var(--notebook-cover) 42%,
+    var(--notebook-cover-dark) 100%
+  );
+}
+
+.flip-book__cover-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0, transparent 14px);
+  pointer-events: none;
+}
+
+.flip-book__cover-back {
+  transform: rotateY(180deg);
+  background: var(--notebook-paper);
+  color: var(--notebook-paper-ink);
+  border-radius: 14px 4px 4px 14px;
+  box-shadow: inset -10px 0 18px var(--notebook-gutter);
+  padding: 0.55rem 0.65rem 0.55rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.flip-book__cover-back::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 18px;
+  background: linear-gradient(270deg, var(--notebook-gutter), transparent);
+  pointer-events: none;
+}
+
+.flip-book__cover-inside {
+  flex: 1;
+  min-height: 0;
+}
+
+.flip-book__page-ruled {
+  position: absolute;
+  inset: 12px 14px;
+  background:
+    repeating-linear-gradient(
+      transparent 0 27px,
+      var(--notebook-ruled) 27px 28px
+    );
+  border-radius: 4px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.flip-book__brand {
+  margin-bottom: 0.85rem;
+}
+
+.flip-book__brand-logo {
+  height: 1.2rem !important;
+  width: auto !important;
+  max-height: 1.2rem;
+  object-fit: contain;
+}
+
+.flip-book__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.flip-book__title {
+  font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.flip-book__subtitle {
+  font-size: 0.75rem;
+  opacity: 0.92;
+  margin-bottom: 1rem;
+  max-width: 16rem;
+}
+
+/* Closed-cover flip cue — bottom-right, minimal loop */
+.flip-book__flip-hint {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.flip-book__flip-hint-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(4px);
+}
+
+.flip-book__flip-hint-arrow {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: #fff;
+  opacity: 0.9;
+  animation: flip-book-hint-nudge 1.7s ease-in-out infinite;
+}
+
+.notebook-explorer--reduced-motion .flip-book__flip-hint-arrow,
+.flip-book.notebook-explorer--reduced-motion .flip-book__flip-hint-arrow {
+  animation: none;
+}
+
+@keyframes flip-book-hint-nudge {
+  0%,
+  100% {
+    transform: translateX(-2px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+}
+
+.flip-book__open-btn {
+  align-self: flex-start;
+  border: 0;
+  border-radius: 0.65rem;
+  background: var(--notebook-open-btn-bg);
+  color: var(--notebook-open-btn-fg);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 0.9rem;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.flip-book__open-btn:hover {
+  background: var(--notebook-open-btn-hover);
+  transform: translateY(-1px);
+}
+
+.flip-book__open-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.flip-book__sheet {
+  top: 10px;
+  left: 2px;
+  width: calc(100% - 10px);
+  height: calc(100% - 20px);
+  border-radius: 0 8px 8px 0;
+}
+
+.flip-book__sheet.is-flipped {
+  transform: rotateY(-178deg);
+}
+
+.flip-book__face,
+.flip-book__face-back {
+  border-radius: 0 8px 8px 0;
+  background: var(--notebook-paper);
+  color: var(--notebook-paper-ink);
+  box-shadow: none;
+  /* Solid page — prevent stacked sheets bleeding through */
+  isolation: isolate;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-book--open .flip-book__cover-back {
+  box-shadow: inset -10px 0 18px var(--notebook-gutter);
+}
+
+.flip-book__face {
+  padding: 0.55rem 0.65rem 0.55rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.flip-book__face-back {
+  transform: rotateY(180deg);
+  background: var(--notebook-paper);
+  border-radius: 8px 0 0 8px;
+  box-shadow: inset -8px 0 16px var(--notebook-gutter);
+  padding: 0.55rem 0.65rem 0.55rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Idle sheets stay in the 3D stack as paper; no pointer capture */
+.flip-book__sheet.is-idle {
+  pointer-events: none;
+}
+
+.flip-book__sheet.is-active {
+  pointer-events: auto;
+}
+
+.flip-book__face-back::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 18px;
+  background: linear-gradient(270deg, var(--notebook-gutter), transparent);
+  pointer-events: none;
+}
+
+.notebook-record-card {
+  background-color: var(--notebook-card-bg);
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--notebook-card-bg) 96%, transparent),
+      color-mix(in srgb, var(--notebook-card-bg) 96%, transparent)
+    ),
+    repeating-linear-gradient(
+      transparent 0 26px,
+      color-mix(in srgb, var(--notebook-paper-muted) 12%, transparent) 26px 27px
+    );
+  border-color: var(--notebook-card-border);
+  box-shadow: none;
+  color: var(--notebook-paper-ink);
+}
+
+.flip-book__face::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 18px;
+  background: linear-gradient(90deg, var(--notebook-gutter), transparent);
+  pointer-events: none;
+}
+
+.flip-book__page-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-contain: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  color: var(--notebook-paper-ink);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.flip-book__page-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.flip-book__page-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(120, 113, 108, 0.4);
+}
+
+/* Compact page copy — Tailwind text-* uses root rem; tame them inside the book */
+.flip-book .text-xl {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+.flip-book .text-lg {
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+.flip-book .text-base {
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.flip-book .text-sm {
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+.flip-book .text-xs {
+  font-size: 0.62rem;
+  line-height: 1.35;
+}
+.flip-book .text-\[10px\] {
+  font-size: 0.56rem;
+}
+.flip-book .text-\[11px\] {
+  font-size: 0.6rem;
+}
+
+.flip-book__page-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--notebook-paper-ink);
+  margin-bottom: 0.35rem;
+}
+
+/* z-index stacking: unflipped sheets higher; flipped sheets rise as they turn */
+.flip-book__sheet[data-sheet='0'] { z-index: 30; }
+.flip-book__sheet[data-sheet='1'] { z-index: 29; }
+.flip-book__sheet[data-sheet='2'] { z-index: 28; }
+.flip-book__sheet[data-sheet='3'] { z-index: 27; }
+
+.flip-book__sheet[data-sheet='0'].is-flipped { z-index: 31; }
+.flip-book__sheet[data-sheet='1'].is-flipped { z-index: 32; }
+.flip-book__sheet[data-sheet='2'].is-flipped { z-index: 33; }
+.flip-book__sheet[data-sheet='3'].is-flipped { z-index: 34; }
+
+/*
+ * Maximize: same rotateY flip as inline — Dialog must use transform:none
+ * (see NotebookExplorer) so preserve-3d is not flattened. Face gating in
+ * FlipBook still hides inactive pages if a parent reintroduces transforms.
+ */
+.notebook-explorer--maximized {
+  height: 100%;
+  min-height: 0;
+  align-items: stretch;
+  justify-content: stretch;
+  padding-left: var(--tabs-gap);
+  padding-right: calc(var(--tabs-rail) + var(--tabs-gap));
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.notebook-explorer--maximized .notebook-panel {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+}
+
+.notebook-explorer--maximized .notebook-stage {
+  min-height: 0;
+  height: 100%;
+  padding: 0.2rem 0.4rem 0.2rem 0.4rem;
+  perspective: 2200px;
+}
+
+.notebook-explorer--maximized .flip-book {
+  /* Same fit-to-stage sizing as inline — container queries drive size */
+  transform-style: preserve-3d;
+}
+
+.notebook-explorer--maximized .flip-book--open .flip-book__tabs {
+  z-index: 36;
+  right: calc(-1 * var(--tabs-width) - var(--tabs-gap));
+}
+
+/* In-place maximize — FlipBook stays mounted (no logo/icon refetch) */
+.notebook-maximize-shell {
+  position: fixed;
+  inset: 0;
+  /* Above app chrome / drawers so nothing bleeds through */
+  z-index: 10040;
+  min-height: 100dvh !important;
+  height: 100dvh;
+  width: 100vw;
+  max-width: 100vw;
+  gap: 0;
+  padding: 0;
+  border-radius: 0 !important;
+  border: 0 !important;
+  /* Solid fills only — never translucent over the page */
+  background: hsl(var(--background)) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.notebook-maximize-shell .notebook-chrome {
+  background: hsl(var(--card)) !important;
+  opacity: 1;
+}
+
+.notebook-maximize-stage {
+  overflow: hidden;
+  min-height: 0;
+  flex: 1 1 auto;
+  background: hsl(var(--secondary)) !important;
+  opacity: 1;
+  transform-style: preserve-3d;
+}
+
+/*
+ * Phone: single page — no open-book left leaf, full-width face,
+ * keep FloatingSidebar-style divider rail visible.
+ */
+.flip-book--single-page.flip-book--open {
+  transform: none;
+}
+
+.flip-book--single-page.flip-book--open .flip-book__cover {
+  /* Flip then park off-screen — only the facing page stays visible */
+  transform: rotateY(-178deg) translateX(-8%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--flip-duration) var(--flip-ease),
+    opacity 0s linear calc(var(--flip-duration) * 0.55),
+    z-index 0s linear calc(var(--flip-duration) * 0.45);
+}
+
+.flip-book--single-page .flip-book__sheet.is-flipped {
+  /* Left-leaf backs are not shown in single-page mode */
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.flip-book--single-page .flip-book__tabs,
+.flip-book--single-page.flip-book--open .flip-book__tabs {
+  z-index: 36;
+  right: calc(-1 * var(--tabs-width) - var(--tabs-gap));
+}
+
+@media (max-width: 639px) {
+  .notebook-explorer {
+    --tabs-rail: 6.5rem;
+    --tabs-rail-collapsed: 3.25rem;
+    --tabs-width: 6.5rem;
+    --tabs-width-collapsed: 3rem;
+    --tabs-overlap: 0.35rem;
+    border-radius: 0.75rem;
+  }
+
+  .notebook-stage {
+    min-height: 0;
+    padding: 0.15rem 0.4rem 0.3rem;
+  }
+
+  .flip-book__tab {
+    min-height: 2rem;
+    max-height: none;
+    padding: 0.35rem 0.4rem;
+  }
+
+  .flip-book__tab-label {
+    font-size: 0.5rem;
+    line-height: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notebook-explorer {
+    --flip-duration: 0.01s;
+  }
+
+  .flip-book__tabs {
+    transition: none;
+  }
+
+  .flip-book__flip-hint-arrow {
+    animation: none;
+  }
+}

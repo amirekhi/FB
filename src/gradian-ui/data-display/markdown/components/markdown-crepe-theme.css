@@ -1,0 +1,73 @@
+/**
+ * Milkdown Crepe color tokens scoped for app light/dark toggle.
+ * Neutral charcoal / zinc — not Milkdown nord (blue cast).
+ * Official themes both target `.milkdown` and cannot be imported together —
+ * see https://github.com/Milkdown/milkdown/tree/main/packages/crepe/src/theme
+ */
+
+/* Light — neutral (match app zinc / shadcn, no nord blue cast) */
+.milkdown,
+.milkdown[data-theme='light'] {
+  --crepe-color-background: #ffffff;
+  --crepe-color-on-background: #18181b;
+  --crepe-color-surface: #fafafa;
+  --crepe-color-surface-low: #f4f4f5;
+  --crepe-color-on-surface: #18181b;
+  --crepe-color-on-surface-variant: #52525b;
+  --crepe-color-outline: #a1a1aa;
+  --crepe-color-primary: #5318eb;
+  --crepe-color-secondary: #f4f4f5;
+  --crepe-color-on-secondary: #18181b;
+  --crepe-color-inverse: #27272a;
+  --crepe-color-on-inverse: #fafafa;
+  --crepe-color-inline-code: #ba1a1a;
+  --crepe-color-error: #ba1a1a;
+  --crepe-color-hover: #f4f4f5;
+  --crepe-color-selected: #e4e4e7;
+  --crepe-color-inline-area: #f4f4f5;
+
+  --crepe-font-title: 'Estedad', Rubik, Cambria, 'Times New Roman', Times, serif;
+  --crepe-font-default: 'Estedad', Inter, Arial, Helvetica, sans-serif;
+  --crepe-font-code:
+    'JetBrains Mono', Menlo, Monaco, 'Courier New', Courier, monospace;
+
+  --crepe-shadow-1:
+    0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+  --crepe-shadow-2:
+    0px 2px 6px 2px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+/* Dark — true charcoal (matches globals.css .dark --background / --card; no navy) */
+.milkdown[data-theme='dark'],
+.milkdown.crepe-dark,
+html.dark .milkdown:not([data-theme='light']) {
+  --crepe-color-background: #111113;
+  --crepe-color-on-background: #f4f4f5;
+  --crepe-color-surface: #1a1a1a;
+  --crepe-color-surface-low: #141414;
+  --crepe-color-on-surface: #f4f4f5;
+  --crepe-color-on-surface-variant: #a1a1aa;
+  --crepe-color-outline: #52525b;
+  --crepe-color-primary: #a78bfa;
+  --crepe-color-secondary: #222222;
+  --crepe-color-on-secondary: #f4f4f5;
+  --crepe-color-inverse: #e4e4e7;
+  --crepe-color-on-inverse: #18181b;
+  --crepe-color-inline-code: #fca5a5;
+  --crepe-color-error: #f87171;
+  --crepe-color-hover: #222222;
+  --crepe-color-selected: #2a2a2a;
+  --crepe-color-inline-area: #141414;
+
+  --crepe-font-title: 'Estedad', Rubik, Cambria, 'Times New Roman', Times, serif;
+  --crepe-font-default: 'Estedad', Inter, Arial, Helvetica, sans-serif;
+  --crepe-font-code:
+    'JetBrains Mono', Menlo, Monaco, 'Courier New', Courier, monospace;
+
+  --crepe-shadow-1:
+    0px 1px 2px 0px rgba(255, 255, 255, 0.3),
+    0px 1px 3px 1px rgba(255, 255, 255, 0.15);
+  --crepe-shadow-2:
+    0px 1px 2px 0px rgba(255, 255, 255, 0.3),
+    0px 2px 6px 2px rgba(255, 255, 255, 0.15);
+}

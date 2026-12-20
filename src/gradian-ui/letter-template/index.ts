@@ -1,0 +1,90 @@
+/* AUTO-GENERATED stand-in — third-app / host module excluded from form-builder extraction */
+import React from 'react';
+
+export default function Stub() { return null; }
+export const Message = Stub;
+export const SuspenseFallbackSkeleton = Stub;
+export const SystemAdminGate = ({ children }: { children?: React.ReactNode }) => React.createElement(React.Fragment, null, children);
+export function useSchemaBuilderAccess() {
+  return { canView: true, canEdit: true, canAdmin: true, loading: false, accessLevel: 'admin' as const };
+}
+export function useBuilderLayoutProps() { return {}; }
+export function builderBrowserTabTitle(t?: string) { return t || 'Form Builder'; }
+export const config = { demoMode: true };
+export function cn(...args: unknown[]) { return args.filter(Boolean).join(" "); }
+export const __formBuilderStub = true;
+export const LETTER_SIGNATURES_SCHEMA_ID: any = Stub;
+export const LETTER_TEMPLATE_DEFAULT_DATE_FORMAT: any = Stub;
+export const LETTER_TEMPLATE_DYNAMIC_TODAY: any = Stub;
+export const LETTER_TEMPLATE_SCHEMA_ID: any = Stub;
+export const LETTER_TEMPLATE_KEY_RE: any = Stub;
+export const areAllKeysFilled: any = Stub;
+export const buildLetterTemplateAiPrompt: any = Stub;
+export const compileLetterTemplateSegments: any = Stub;
+export const createLetterTemplateSegmentId: any = Stub;
+export const extractLetterTemplateKeysFromText: any = Stub;
+export const formatLetterTemplateDateDisplay: any = Stub;
+export const hasLetterKeyLabel: any = Stub;
+export const insertKeyTokenAtCursor: any = Stub;
+export const isValidLetterTemplateKey: any = Stub;
+export const keyValuesToMap: any = Stub;
+export const labelFromLetterTemplateKey: any = Stub;
+export const letterTemplateDisplayValueMap: any = Stub;
+export const mapToKeyValues: any = Stub;
+export const mergeKeyValue: any = Stub;
+export const mergeLetterTemplateKeysFromTemplate: any = Stub;
+export const formatLetterTemplateNumberDisplay: any = Stub;
+export const normalizeLetterTemplateDateCalendarType: any = Stub;
+export const normalizeLetterTemplateDateFormat: any = Stub;
+export const normalizeLetterTemplateDefinition: any = Stub;
+export const normalizeLetterTemplateKey: any = Stub;
+export const normalizeLetterTemplateKeyDataType: any = Stub;
+export const normalizeLetterTemplateSignatures: any = Stub;
+export const normalizeLetterTemplateUsageValue: any = Stub;
+export const resolveLetterTemplateKeyDateFormat: any = Stub;
+export const parseLetterTemplateAiLegendLabels: any = Stub;
+export const parseLetterTemplateString: any = Stub;
+export const renderLetterTemplate: any = Stub;
+export const resolveLetterKeyLabel: any = Stub;
+export const resolveLetterTemplateDateRawValue: any = Stub;
+export const resolveLetterTemplateKeyCalendarType: any = Stub;
+export const resolveLetterTemplateKeyDataType: any = Stub;
+export const resolveLetterTemplateKeyDisplayValue: any = Stub;
+export const filterLetterTemplateKeysUsedInTemplate: any = Stub;
+export const isLetterTemplateKeyRequired: any = Stub;
+export const resolveLetterTemplateKeyRawValue: any = Stub;
+export const stripLetterTemplateAiLegend: any = Stub;
+export const validateLetterTemplateDefinition: any = Stub;
+export const compileStyledPromptFromDocument: any = Stub;
+export const compileTemplateFromDocument: any = Stub;
+export const createDefaultLetterTableBlock: any = Stub;
+export const decodeLetterTableBlock: any = Stub;
+export const deleteLetterTableColumn: any = Stub;
+export const documentFromPlainTemplate: any = Stub;
+export const documentFromStyledPrompt: any = Stub;
+export const documentHasLiteralKeyTokens: any = Stub;
+export const encodeLetterTableBlock: any = Stub;
+export const expandKeysInDocument: any = Stub;
+export const expandKeysInInlines: any = Stub;
+export const expandMarkdownBoldInText: any = Stub;
+export const expandMarkdownInInlines: any = Stub;
+export const flushLetterTableCellsFromDom: any = Stub;
+export const insertLetterTableColumn: any = Stub;
+export const normalizeLetterRichDocument: any = Stub;
+export const normalizeTableBlock: any = Stub;
+export const resolveLetterTableRowBounds: any = Stub;
+export const serializeInlinesFromElement: any = Stub;
+export const serializeRichFromEditor: any = Stub;
+export const setLetterTableCell: any = Stub;
+export const stripKeyFromDocument: any = Stub;
+export const LetterTemplateProse: any = Stub;
+export const LetterTemplateFillDialog: any = Stub;
+export const LetterTemplateValueEditor: any = Stub;
+export const LetterTemplateDesignerDialog: any = Stub;
+export const LetterTemplateDesignerPanel: any = Stub;
+export const LetterTemplateBodyEditor: any = Stub;
+export const LetterTemplateToolbar: any = Stub;
+export const LetterSignatureListEditor: any = Stub;
+export const LetterSignaturesFooter: any = Stub;
+export const LetterFillTableEditor: any = Stub;
+export const useLetterTemplateHistory: any = ((v: any) => () => v)({ canUndo: false, canRedo: false, undo: () => {}, redo: () => {}, push: () => {}, reset: () => {} });

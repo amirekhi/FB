@@ -1,0 +1,185 @@
+.gradian-ripple-pulse {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 0;
+}
+
+.gradian-ripple-pulse__stage {
+  position: relative;
+  width: 5.5rem;
+  height: 5.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gradian-ripple-pulse__box {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.125rem;
+  border: 1.5px solid color-mix(in srgb, var(--color-violet-500, #8b5cf6) 55%, transparent);
+  background: color-mix(in srgb, var(--color-violet-500, #8b5cf6) 4%, transparent);
+  animation: gradian-ripple-pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  opacity: 0;
+  transform: scale(0.35);
+}
+
+.gradian-ripple-pulse__box:nth-child(2) {
+  animation-delay: 0.45s;
+}
+
+.gradian-ripple-pulse__box:nth-child(3) {
+  animation-delay: 0.9s;
+}
+
+.gradian-ripple-pulse__box:nth-child(4) {
+  animation-delay: 1.35s;
+}
+
+.gradian-ripple-pulse__box:nth-child(5) {
+  animation-delay: 1.8s;
+}
+
+.gradian-ripple-pulse__box--icon {
+  z-index: 1;
+  inset: auto;
+  width: 3.25rem;
+  height: 3.25rem;
+  opacity: 1;
+  transform: none;
+  animation: gradian-ripple-pulse-icon 2.4s ease-in-out infinite;
+  border: 1px solid color-mix(in srgb, var(--color-violet-500, #8b5cf6) 35%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-violet-500, #8b5cf6) 18%, transparent),
+    color-mix(in srgb, var(--color-violet-600, #7c3aed) 8%, transparent)
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-violet-400, #a78bfa) 12%, transparent),
+    0 8px 24px color-mix(in srgb, var(--color-violet-600, #7c3aed) 22%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gradian-ripple-pulse__svg {
+  width: 1.65rem;
+  height: 1.65rem;
+  fill: var(--color-violet-600, #7c3aed);
+}
+
+.dark .gradian-ripple-pulse__box {
+  border-color: color-mix(in srgb, var(--color-violet-400, #a78bfa) 50%, transparent);
+  background: color-mix(in srgb, var(--color-violet-400, #a78bfa) 6%, transparent);
+}
+
+.dark .gradian-ripple-pulse__box--icon {
+  border-color: color-mix(in srgb, var(--color-violet-400, #a78bfa) 40%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-violet-400, #a78bfa) 22%, transparent),
+    color-mix(in srgb, var(--color-violet-500, #8b5cf6) 10%, transparent)
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-violet-300, #c4b5fd) 10%, transparent),
+    0 8px 28px color-mix(in srgb, var(--color-violet-500, #8b5cf6) 28%, transparent);
+}
+
+.dark .gradian-ripple-pulse__svg {
+  fill: var(--color-violet-300, #c4b5fd);
+}
+
+.gradian-ripple-pulse__label {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-slate-500, #64748b);
+  background: linear-gradient(
+    90deg,
+    var(--color-slate-500, #64748b) 0%,
+    var(--color-violet-500, #8b5cf6) 50%,
+    var(--color-slate-500, #64748b) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: gradian-ripple-pulse-shimmer 2.4s linear infinite;
+}
+
+.dark .gradian-ripple-pulse__label {
+  background: linear-gradient(
+    90deg,
+    var(--color-slate-400, #94a3b8) 0%,
+    var(--color-violet-400, #a78bfa) 50%,
+    var(--color-slate-400, #94a3b8) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@keyframes gradian-ripple-pulse-ring {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.35);
+  }
+
+  70% {
+    opacity: 0.15;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes gradian-ripple-pulse-icon {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes gradian-ripple-pulse-shimmer {
+  0% {
+    background-position: 200% center;
+  }
+
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradian-ripple-pulse__box,
+  .gradian-ripple-pulse__box--icon,
+  .gradian-ripple-pulse__label {
+    animation: none;
+  }
+
+  .gradian-ripple-pulse__box:not(.gradian-ripple-pulse__box--icon) {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+
+  .gradian-ripple-pulse__label {
+    color: var(--color-slate-500, #64748b);
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+
+  .dark .gradian-ripple-pulse__label {
+    color: var(--color-slate-400, #94a3b8);
+  }
+}

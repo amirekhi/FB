@@ -1,0 +1,650 @@
+/* Milkdown Crepe editor — align typography with MarkdownViewer (prose + font-sans). */
+.markdown-editor-wrapper {
+  font-family: 'Estedad', system-ui, sans-serif;
+  /* Flex/grid parents default min-width:auto — wide PM content must not inflate the page. */
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  /*
+   * Contain horizontal blowout at the host so the page does not grow a scroll-x
+   * canvas. Prefer auto over clip so Crepe table +/drag chrome remains reachable.
+   */
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.markdown-editor-wrapper .milkdown,
+.markdown-editor-wrapper .milkdown .ProseMirror {
+  font-family: inherit;
+  text-align: start;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/*
+ * Crepe default is `padding: 60px 120px` — too much inset for in-app editors.
+ * Keep a PHYSICAL left gutter for `.milkdown-block-handle` (plus + drag): Crepe
+ * places it with floating-ui `left` + ~16px offset (~66px handle) regardless of
+ * document dir. Using padding-inline-start in RTL puts the gutter on the right and
+ * lets the left-side handle stick out → page scroll-x and an empty-looking canvas.
+ * Specificity must beat `.milkdown .ProseMirror` from Crepe reset.css.
+ */
+.markdown-editor-wrapper .milkdown .ProseMirror {
+  /* top | right | bottom | left — physical sides */
+  padding: 1.15rem 1rem 0.85rem 5.5rem;
+  /* Compact body; headings use a stepped em scale for clear hierarchy. */
+  font-size: 0.75rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.markdown-editor-wrapper .ProseMirror p,
+.markdown-editor-wrapper .ProseMirror li,
+.markdown-editor-wrapper .ProseMirror blockquote,
+.markdown-editor-wrapper .ProseMirror td,
+.markdown-editor-wrapper .ProseMirror th {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.markdown-editor-wrapper .ProseMirror h1 {
+  font-size: 1.85em;
+  line-height: 1.25;
+  font-weight: 700;
+  margin-block: 0.6em 0.35em;
+}
+
+.markdown-editor-wrapper .ProseMirror h2 {
+  font-size: 1.55em;
+  line-height: 1.3;
+  font-weight: 700;
+  margin-block: 0.55em 0.3em;
+}
+
+.markdown-editor-wrapper .ProseMirror h3 {
+  font-size: 1.3em;
+  line-height: 1.35;
+  font-weight: 650;
+  margin-block: 0.5em 0.28em;
+}
+
+.markdown-editor-wrapper .ProseMirror h4 {
+  font-size: 1.15em;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-block: 0.45em 0.25em;
+}
+
+.markdown-editor-wrapper .ProseMirror h5 {
+  font-size: 1.05em;
+  line-height: 1.45;
+  font-weight: 600;
+  margin-block: 0.4em 0.2em;
+}
+
+.markdown-editor-wrapper .ProseMirror h6 {
+  font-size: 1em;
+  line-height: 1.45;
+  font-weight: 600;
+  margin-block: 0.35em 0.2em;
+  opacity: 0.92;
+}
+
+.markdown-editor-wrapper[dir='rtl'],
+.markdown-editor-wrapper[dir='rtl'] .milkdown,
+.markdown-editor-wrapper[dir='rtl'] .ProseMirror {
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'ccmp' 1, 'rlig' 1, 'locl' 1;
+  text-rendering: optimizeLegibility;
+  /* Keep deletion / caret on logical text — avoid bidi traps that eat Backspace. */
+  unicode-bidi: plaintext;
+}
+
+.markdown-editor-wrapper[dir='rtl'] .milkdown .ProseMirror {
+  text-align: right;
+  direction: rtl;
+  /* Re-assert physical-left handle gutter under RTL (do not use padding-inline-*). */
+  padding-left: 5.5rem;
+  padding-right: 1rem;
+}
+
+.markdown-editor-wrapper[dir='rtl'][data-embedded='true'] .milkdown .ProseMirror {
+  padding-left: 4.25rem;
+  padding-right: 0.85rem;
+}
+
+.markdown-editor-wrapper[dir='rtl'] .ProseMirror blockquote {
+  border-inline-start: 4px solid rgb(203 213 225);
+  border-inline-end: none;
+  padding-inline-start: 1rem;
+  padding-inline-end: 1rem;
+}
+
+.markdown-editor-wrapper[dir='rtl'] .ProseMirror ul,
+.markdown-editor-wrapper[dir='rtl'] .ProseMirror ol {
+  margin-inline-end: 1.25em;
+  margin-inline-start: 0;
+  padding-inline-end: 0.5em;
+  padding-inline-start: 0;
+}
+
+.markdown-editor-wrapper .ProseMirror code,
+.markdown-editor-wrapper .ProseMirror pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+  font-size: 0.95em;
+}
+
+/* Milkdown emoji plugin — Twemoji images from span[data-type="emoji"] */
+.markdown-editor-wrapper .ProseMirror span[data-type='emoji'],
+.markdown-editor-wrapper .ProseMirror .emoji {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: text-bottom;
+  line-height: 1;
+}
+
+.markdown-editor-wrapper .ProseMirror span[data-type='emoji'] img,
+.markdown-editor-wrapper .ProseMirror .emoji img {
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0 0.05em;
+  vertical-align: text-bottom;
+}
+
+/*
+ * Code blocks always LTR (Crepe CodeMirror host + plain pre fallback).
+ * Scope on the block itself so it works regardless of wrapper dir.
+ */
+.markdown-editor-wrapper .milkdown .milkdown-code-block,
+.markdown-editor-wrapper .milkdown .milkdown-code-block .cm-editor,
+.markdown-editor-wrapper .milkdown .milkdown-code-block .cm-content,
+.markdown-editor-wrapper .milkdown .milkdown-code-block .cm-line,
+.markdown-editor-wrapper .ProseMirror pre,
+.markdown-editor-wrapper .ProseMirror pre code {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-code-block .tools,
+.markdown-editor-wrapper .milkdown .milkdown-code-block .language-picker,
+.markdown-editor-wrapper .milkdown .milkdown-code-block .list-wrapper {
+  direction: ltr;
+}
+
+.markdown-editor-wrapper .milkdown {
+  /*
+   * Auto (not clip): Crepe table +/drag handles sit outside the table box.
+   * Clip hid new columns and the add-col button. Auto keeps page containment
+   * while letting users scroll to handles / wide tables inside the editor.
+   */
+  overflow-x: auto;
+  overflow-y: visible;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 1.25rem; /* match Tailwind rounded-[1.25rem] on the editor host */
+}
+
+/* Wide media / tables must not expand the editor past the host. */
+.markdown-editor-wrapper .ProseMirror img,
+.markdown-editor-wrapper .milkdown .milkdown-image-block img,
+.markdown-editor-wrapper .milkdown .milkdown-image-inline img {
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown-editor-wrapper .ProseMirror pre,
+.markdown-editor-wrapper .milkdown .milkdown-code-block {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/*
+ * Crepe table DnD / add-col geometry assumes LTR column order (physical left→right
+ * matches DOM index). Under editor dir=rtl, keep the table chrome LTR and only
+ * flip cell text — otherwise + inserts and drag-drop land on the wrong index.
+ */
+.markdown-editor-wrapper .milkdown .milkdown-table-block {
+  direction: ltr;
+  unicode-bidi: isolate;
+  /* Room for col/row line handles (+ buttons) around the grid */
+  padding: 1.5rem 1rem 0.85rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-table-block .table-wrapper {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  /* Keep edge + buttons inside the scrollport */
+  padding-inline: 0.85rem;
+  margin-inline: -0.85rem;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-table-block table.children {
+  width: max-content;
+  max-width: none;
+  min-width: 100%;
+}
+
+.markdown-editor-wrapper[dir='rtl'] .milkdown .milkdown-table-block th,
+.markdown-editor-wrapper[dir='rtl'] .milkdown .milkdown-table-block td {
+  direction: rtl;
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-table-block .handle {
+  /* Ensure + / drag chrome stays above cell content */
+  z-index: 30;
+}
+
+.markdown-editor-wrapper[data-embedded='true'] .milkdown {
+  border-radius: 0.75rem;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-toolbar {
+  z-index: 40;
+}
+
+/*
+ * Sticky top-bar must stay under FormModal / SchemaForm action chrome (z-20+).
+ * Otherwise it sticks to the same scrollport top and covers Update / actions.
+ * Round physical top corners so the bar fill follows the editor frame
+ * (parent keeps overflow:visible for floating toolbars).
+ */
+.markdown-editor-wrapper .milkdown .milkdown-top-bar {
+  z-index: 10;
+  position: sticky;
+  top: 0;
+  min-height: 42px;
+  max-width: 100%;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  overflow-y: visible;
+  border-top-left-radius: 1.25rem;
+  border-top-right-radius: 1.25rem;
+  border-bottom-color: color-mix(in srgb, var(--crepe-color-outline), transparent 88%);
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--crepe-color-surface) 94%, transparent);
+  padding-inline: 0.35rem;
+}
+
+/*
+ * Form embeds live inside Dialog ScrollArea (overflow:hidden). Sticky Crepe
+ * top-bar can teleport/clip away from the field — keep it in normal flow.
+ */
+.markdown-editor-wrapper[data-embedded='true'] .milkdown .milkdown-top-bar {
+  position: relative;
+  top: auto;
+  z-index: 1;
+  min-height: 38px;
+  border-radius: 0.75rem 0.75rem 0 0;
+  margin: 0;
+  padding-inline: 0.25rem;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-top-bar .top-bar-item {
+  width: 28px;
+  height: 28px;
+  margin: 3px;
+  padding: 4px;
+  border-radius: 8px;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease,
+    color 150ms ease;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-top-bar .top-bar-heading-button {
+  width: auto;
+  min-width: 5.5rem;
+  height: 28px;
+  margin: 3px;
+  padding: 4px 6px 4px 10px;
+  border-radius: 8px;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease,
+    color 150ms ease;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-top-bar .top-bar-item svg,
+.markdown-editor-wrapper .milkdown .milkdown-top-bar .top-bar-heading-button .top-bar-chevron,
+.markdown-editor-wrapper .milkdown .milkdown-top-bar .top-bar-heading-button .top-bar-chevron svg {
+  width: 18px;
+  height: 18px;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-top-bar .top-bar-heading-button .top-bar-heading-label {
+  font-size: 12px;
+  line-height: 18px;
+  min-width: 3.25rem;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-top-bar .top-bar-heading-dropdown {
+  min-width: 0;
+  width: max-content;
+  max-width: 7rem;
+  padding: 4px;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-top-bar .top-bar-heading-option {
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/*
+ * Crepe heading picker is inline; we portal it to body so form overflow shells
+ * cannot clip it. Re-apply Crepe menu chrome (vars copied onto the node).
+ */
+.top-bar-heading-dropdown[data-gradian-heading-dropdown-portal='true'] {
+  position: fixed;
+  z-index: 99999;
+  min-width: 0;
+  width: max-content;
+  max-width: 7rem;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--crepe-color-surface, #fafafa);
+  box-shadow: var(
+    --crepe-shadow-2,
+    0px 2px 6px 2px rgba(0, 0, 0, 0.15),
+    0px 1px 2px 0px rgba(0, 0, 0, 0.3)
+  );
+}
+
+.top-bar-heading-dropdown[data-gradian-heading-dropdown-portal='true'] .top-bar-heading-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--crepe-font-default, inherit);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--crepe-color-on-surface, #191c20);
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+}
+
+.top-bar-heading-dropdown[data-gradian-heading-dropdown-portal='true'] .top-bar-heading-option:hover {
+  background: var(--crepe-color-hover, #eceef4);
+}
+
+.top-bar-heading-dropdown[data-gradian-heading-dropdown-portal='true'] .top-bar-heading-option.active {
+  font-weight: 600;
+  color: var(--crepe-color-primary, #37618e);
+}
+
+html.dark .top-bar-heading-dropdown[data-gradian-heading-dropdown-portal='true'] {
+  background: var(--crepe-color-surface, #111418);
+}
+
+html.dark .top-bar-heading-dropdown[data-gradian-heading-dropdown-portal='true'] .top-bar-heading-option {
+  color: var(--crepe-color-on-surface, #e1e2e8);
+}
+
+html.dark .top-bar-heading-dropdown[data-gradian-heading-dropdown-portal='true'] .top-bar-heading-option:hover {
+  background: var(--crepe-color-hover, #1d2024);
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-top-bar .top-bar-item:hover,
+.markdown-editor-wrapper .milkdown .milkdown-top-bar .top-bar-heading-button:hover {
+  transform: translateY(-1px);
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-top-bar .top-bar-divider {
+  height: 18px;
+  margin: 6px 4px;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-toolbar .toolbar-item {
+  width: auto;
+  min-width: 28px;
+  height: 28px;
+  margin: 2px;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-toolbar .toolbar-item svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Text / H1–H6 type labels in the selection toolbar */
+.markdown-editor-wrapper .milkdown .milkdown-toolbar .toolbar-item svg text {
+  fill: currentColor;
+}
+
+.markdown-editor-wrapper[data-embedded='true'] .milkdown .ProseMirror {
+  /* Slightly tighter physical-left block-handle gutter inside form fields */
+  padding: 1rem 0.85rem 0.75rem 4.25rem;
+  min-height: 14rem;
+}
+
+/*
+ * Maximized shell is `fixed` with physical inset. CSS `width:100%` on the
+ * wrapper (and Tailwind `w-full`) fights left+right inset and creates a thin
+ * overflow-x scrollbar — size from inset only.
+ */
+.markdown-editor-wrapper[data-maximized='true'] {
+  width: auto;
+  max-width: none;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.markdown-editor-wrapper[data-maximized='true'] .milkdown {
+  min-width: 0;
+  max-width: 100%;
+  /* Tables keep their own overflow-x; clip handle overhang at the host. */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.markdown-editor-wrapper[data-maximized='true'] .milkdown .ProseMirror {
+  min-height: min(70dvh, 720px);
+  padding-block-end: 2rem;
+}
+
+.markdown-editor-wrapper[data-maximized='true'] .milkdown .milkdown-top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  max-width: 100%;
+}
+
+/*
+ * Text-align decorations from Gradanian plugin.
+ * Must beat RTL host `text-align: right` on `.ProseMirror` (inheritance).
+ * Physical left/right — not logical start/end — so toolbar icons match result.
+ */
+.markdown-editor-wrapper .ProseMirror .md-align-left,
+.markdown-editor-wrapper[dir='rtl'] .ProseMirror .md-align-left {
+  text-align: left;
+}
+
+.markdown-editor-wrapper .ProseMirror .md-align-center,
+.markdown-editor-wrapper[dir='rtl'] .ProseMirror .md-align-center {
+  text-align: center;
+}
+
+.markdown-editor-wrapper .ProseMirror .md-align-right,
+.markdown-editor-wrapper[dir='rtl'] .ProseMirror .md-align-right {
+  text-align: right;
+}
+
+/*
+ * Image insert chrome — Crepe defaults are low-contrast; make upload / paste
+ * controls clearly visible in light and dark editors.
+ */
+.markdown-editor-wrapper .milkdown .milkdown-image-block > .image-edit,
+.markdown-editor-wrapper .milkdown .milkdown-image-inline > .empty-image-inline {
+  gap: 12px;
+  border: 1px solid color-mix(in srgb, var(--crepe-color-outline), transparent 55%);
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--crepe-color-surface) 92%, white),
+      var(--crepe-color-surface)
+    );
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-image-block > .image-edit {
+  min-height: 64px;
+  padding: 14px 16px;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-image-inline > .empty-image-inline {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-image-block .link-importer .placeholder .uploader,
+.markdown-editor-wrapper .milkdown .milkdown-image-inline .link-importer .placeholder .uploader {
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: rgb(91 33 182);
+  background: rgb(245 243 255);
+  border: 1px solid rgb(221 214 254);
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-image-block .link-importer .placeholder .uploader:hover,
+.markdown-editor-wrapper .milkdown .milkdown-image-inline .link-importer .placeholder .uploader:hover {
+  color: rgb(76 29 149);
+  background: rgb(237 233 254);
+}
+
+html.dark .markdown-editor-wrapper .milkdown .milkdown-image-block .link-importer .placeholder .uploader,
+html.dark .markdown-editor-wrapper .milkdown .milkdown-image-inline .link-importer .placeholder .uploader {
+  color: rgb(196 181 253);
+  background: rgb(76 29 149 / 0.35);
+  border-color: rgb(91 33 182 / 0.55);
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-image-block .link-importer .placeholder .text,
+.markdown-editor-wrapper .milkdown .milkdown-image-inline .link-importer .placeholder .text {
+  margin-inline-start: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--crepe-color-on-background), transparent 28%);
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-image-block .link-importer .link-input-area,
+.markdown-editor-wrapper .milkdown .milkdown-image-inline .link-importer .link-input-area {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-image-block .confirm {
+  border-radius: 999px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  box-shadow: none;
+}
+
+/* Slash menu: Crepe default is 420px — too tall for short editors / viewports. */
+.markdown-editor-wrapper .milkdown .milkdown-slash-menu {
+  z-index: 50;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-slash-menu .menu-groups {
+  max-height: min(220px, 36dvh, 36vh);
+}
+
+/* AI instruction popover must sit above sticky top-bar (10) and selection toolbar (40). */
+.markdown-editor-wrapper .milkdown .milkdown-ai-instruction {
+  z-index: 60;
+}
+
+.markdown-editor-wrapper .milkdown .milkdown-ai-diff-actions {
+  z-index: 60;
+}
+
+/* Crepe AI pending diff: show AI · mode chip on the floating actions panel. */
+.markdown-editor-wrapper[data-markdown-ai-pending='true'] .milkdown .milkdown-ai-diff-actions::before {
+  content: var(--md-ai-badge, 'AI');
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-inline-end: 0.35rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: rgb(91 33 182);
+  background: rgb(245 243 255);
+  border: 1px solid rgb(221 214 254);
+}
+
+html.dark .markdown-editor-wrapper[data-markdown-ai-pending='true'] .milkdown .milkdown-ai-diff-actions::before {
+  color: rgb(216 180 254);
+  background: rgb(76 29 149 / 0.35);
+  border-color: rgb(91 33 182 / 0.55);
+}
+
+/*
+ * AI menu follows UI language RTL (data-ai-menu-dir), not document content dir.
+ * Flips submenu / back chevrons so they point toward the open/back edge.
+ */
+.markdown-editor-wrapper[data-ai-menu-dir='rtl'] .milkdown .milkdown-ai-instruction {
+  direction: rtl;
+}
+
+.markdown-editor-wrapper[data-ai-menu-dir='rtl'] .milkdown .ai-instruction-back {
+  text-align: right;
+}
+
+.markdown-editor-wrapper[data-ai-menu-dir='rtl'] .milkdown .ai-instruction-item-arrow svg,
+.markdown-editor-wrapper[data-ai-menu-dir='rtl'] .milkdown .ai-instruction-back-icon svg {
+  transform: scaleX(-1);
+}
+
+/* Editor entity chips — floating tooltip (not native title) */
+.gradian-entity-link-chip-tooltip {
+  position: fixed;
+  z-index: 10150;
+  max-width: 20rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgb(226 232 240);
+  background: white;
+  color: rgb(15 23 42);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  font-weight: 500;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 2px 4px -2px rgb(0 0 0 / 0.1);
+  pointer-events: none;
+  white-space: normal;
+  word-break: break-word;
+}
+
+html.dark .gradian-entity-link-chip-tooltip {
+  border-color: rgb(63 63 70);
+  background: rgb(26 26 26);
+  color: rgb(244 244 245);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+}

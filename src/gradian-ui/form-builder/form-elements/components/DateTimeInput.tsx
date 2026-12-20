@@ -1,0 +1,120 @@
+'use client';
+
+// Date Time Input Component
+// Date time input with type="datetime-local" embedded
+
+import React, { forwardRef, useImperativeHandle, useRef } from 'react';
+import { DateInputProps, FormElementRef } from '../types';
+import { cn, validateField } from '../../../shared/utils';
+import { baseInputClasses, getLabelClasses, errorTextClasses,
+  inputErrorBorderClasses,
+} from '../utils/field-styles';
+import { loggingCustom } from '@/gradian-ui/shared/utils/logging-custom';
+import { LogType } from '@/gradian-ui/shared/configs/log-config';
+
+export const DateTimeInput = forwardRef<FormElementRef, DateInputProps>(
+  (
+    {
+      config,
+      value = '',
+      onChange,
+      onBlur,
+      onFocus,
+      error,
+      disabled = false,
+      required = false,
+      placeholder,
+      min,
+      max,
+      format,
+      className,
+      touched,
+      ...props
+    },
+    ref
+  ) => {
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    useImperativeHandle(ref, () => ({
+      focus: () => inputRef.current?.focus(),
+      blur: () => inputRef.current?.blur(),
+      validate: () => {
+        if (!config?.validation) return true;
+        const result = validateField(value, config.validation);
+        return result.isValid;
+      },
+      reset: () => onChange?.(''),
+      getValue: () => value,
+      setValue: (newValue) => onChange?.(newValue),
+    }));
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const newValue = e.target.value;
+      onChange?.(newValue);
+    };
+
+    const handleBlur = () => {
+      onBlur?.();
+    };
+
+    const handleFocus = () => {
+      onFocus?.();
+    };
+
+    const inputClasses = cn(
+      baseInputClasses,
+      'direction-auto text-xs',
+      error
+        ? inputErrorBorderClasses
+        : '',
+      className
+    );
+
+    const fieldName = config?.name || 'unknown';
+    const fieldLabel = config?.label;
+    const fieldPlaceholder = placeholder || config?.placeholder;
+
+    if (!config) {
+      loggingCustom(LogType.CLIENT_LOG, 'error', 'DateTimeInput: config is required');
+      return null;
+    }
+
+    return (
+      <div className="w-full">
+        {fieldLabel && (
+          <label
+            htmlFor={fieldName}
+            className={getLabelClasses({ error: Boolean(error), required })}
+          >
+            {fieldLabel}
+          </label>
+        )}
+        <input
+          ref={inputRef}
+          id={fieldName}
+          name={fieldName}
+          type="datetime-local"
+          value={value ?? ''}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          onFocus={handleFocus}
+          placeholder={fieldPlaceholder}
+          min={min || (config as any).min}
+          max={max || (config as any).max}
+          required={required ?? config.validation?.required ?? false}
+          disabled={disabled}
+          autoComplete="off"
+          className={inputClasses}
+          {...props}
+        />
+        {error && (
+          <p className={errorTextClasses} role="alert">
+            {error}
+          </p>
+        )}
+      </div>
+    );
+  }
+);
+
+DateTimeInput.displayName = 'DateTimeInput';

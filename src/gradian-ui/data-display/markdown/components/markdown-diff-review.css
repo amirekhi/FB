@@ -1,0 +1,5 @@
+/* View-only compare: per-chunk Accept/Reject confuse replace ops (delete + insert as duplicates) */
+.markdown-diff-review--compare-only .milkdown-diff-controls,
+.markdown-diff-review--compare-only .milkdown-diff-controls-block {
+  display: none !important;
+}

@@ -1,0 +1,2857 @@
+[
+  {
+    "id": "toast",
+    "label": "Toast",
+    "color": "emerald",
+    "icon": "Bell",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Sonner toasts by default; pass engine: \"sileo\" for physics-based toasts, promise loading→success morphs, and rich journey cards with progress charts. Maps from Notification + metadata.",
+    "usecase": "Async confirmations, shipment/booking status, and rich promise-driven feedback with optional charts.",
+    "directory": "src/components/ui/sonner.tsx",
+    "demoUrl": "/ui/components/toast"
+  },
+  {
+    "id": "live-notification-feed",
+    "label": "Live Notification Feed",
+    "color": "violet",
+    "icon": "Bell",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Animated inbox feed with per-kind stories (message, delivery, ride, payment, calendar, code, flight, fitness). Maps from Notification via metadata.liveKind.",
+    "usecase": "Header notification dropdown, inbox demos, and rich status updates driven by the GradIan Notification model.",
+    "directory": "src/components/ui/live-notification-feed.tsx",
+    "demoUrl": "/ui/components/notifications"
+  },
+  {
+    "id": "picker",
+    "label": "Picker",
+    "color": "violet",
+    "icon": "List",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Searchable modal to select record(s) from another schema. Field must include targetSchema (id from Available Schemas). Optional metadata.allowMultiselect and metadata.enableBarcodeScanner.",
+    "usecase": "Reference fields, relational data, selecting from other schemas (e.g. Order→Customer, Order Item→Product).",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/PopupPicker.tsx",
+    "demoUrl": "/ui/components/popup-picker"
+  },
+  {
+    "id": "search-input",
+    "label": "SearchInput",
+    "color": "cyan",
+    "icon": "Search",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Lightweight search input with clear and debounced change support.",
+    "usecase": "Filtering lists, searching within pickers and tables.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/SearchInput.tsx"
+  },
+  {
+    "id": "text",
+    "label": "Text",
+    "color": "sky",
+    "icon": "Type",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "General purpose text input.",
+    "usecase": "Forms for arbitrary text, names, titles, codes, identifiers, short descriptions.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/TextInput.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "maxLength",
+          "label": "Max Length",
+          "type": "number",
+          "description": "Maximum number of characters",
+          "min": 1
+        },
+        {
+          "name": "minLength",
+          "label": "Min Length",
+          "type": "number",
+          "description": "Minimum number of characters",
+          "min": 0
+        },
+        {
+          "name": "pattern",
+          "label": "Pattern (Regex)",
+          "type": "string",
+          "description": "Regular expression pattern for validation"
+        },
+        {
+          "name": "inputType",
+          "label": "Input Type",
+          "type": "select",
+          "description": "HTML input type",
+          "defaultValue": "text",
+          "options": [
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "password",
+              "label": "Password"
+            },
+            {
+              "value": "search",
+              "label": "Search"
+            },
+            {
+              "value": "url",
+              "label": "URL"
+            },
+            {
+              "value": "tel",
+              "label": "Tel"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "email",
+    "label": "Email",
+    "color": "sky",
+    "icon": "AtSign",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Email-specific input with validation.",
+    "usecase": "Collect email addresses, contact information, user accounts.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/EmailInput.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "maxLength",
+          "label": "Max Length",
+          "type": "number",
+          "description": "Maximum number of characters",
+          "min": 1
+        },
+        {
+          "name": "minLength",
+          "label": "Min Length",
+          "type": "number",
+          "description": "Minimum number of characters",
+          "min": 0
+        },
+        {
+          "name": "allowMultiple",
+          "label": "Allow Multiple Emails",
+          "type": "boolean",
+          "description": "Allow comma-separated multiple email addresses",
+          "defaultValue": false
+        },
+        {
+          "name": "validateDomain",
+          "label": "Validate Domain",
+          "type": "boolean",
+          "description": "Validate email domain",
+          "defaultValue": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "url",
+    "label": "URL",
+    "color": "sky",
+    "icon": "Link",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "URL-specific input with validation and open link functionality.",
+    "usecase": "Collect and open URLs, website links, documentation links.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/URLInput.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "maxLength",
+          "label": "Max Length",
+          "type": "number",
+          "description": "Maximum number of characters",
+          "min": 1
+        },
+        {
+          "name": "minLength",
+          "label": "Min Length",
+          "type": "number",
+          "description": "Minimum number of characters",
+          "min": 0
+        },
+        {
+          "name": "requireProtocol",
+          "label": "Require Protocol",
+          "type": "boolean",
+          "description": "Require http:// or https:// in URL",
+          "defaultValue": false
+        },
+        {
+          "name": "label",
+          "label": "Link Label",
+          "type": "string",
+          "description": "Label text for the URL link (default: \"show more\")",
+          "defaultValue": "show more"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tel",
+    "label": "Phone",
+    "color": "teal",
+    "icon": "Phone",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Phone input with formatting.",
+    "usecase": "Collect phone numbers, contact details, support lines.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/PhoneInput.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "countryCode",
+          "label": "Default Country Code",
+          "type": "string",
+          "description": "Default country code (e.g., US, GB)",
+          "defaultValue": "US"
+        },
+        {
+          "name": "format",
+          "label": "Phone Format",
+          "type": "select",
+          "description": "Phone number format",
+          "defaultValue": "international",
+          "options": [
+            {
+              "value": "international",
+              "label": "International"
+            },
+            {
+              "value": "national",
+              "label": "National"
+            },
+            {
+              "value": "e164",
+              "label": "E.164"
+            }
+          ]
+        },
+        {
+          "name": "allowExtensions",
+          "label": "Allow Extensions",
+          "type": "boolean",
+          "description": "Allow phone number extensions",
+          "defaultValue": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "password",
+    "label": "Password",
+    "color": "neutral",
+    "icon": "EyeOff",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Password input with show/hide. Optional reversible mode encrypts at rest (like API keys) instead of one-way hashing.",
+    "usecase": "Authentication forms, secure data entry, login credentials, database or integration secrets that must be retrieved.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/PasswordInput.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "minLength",
+          "label": "Min Length",
+          "type": "number",
+          "description": "Minimum number of characters",
+          "min": 0
+        },
+        {
+          "name": "maxLength",
+          "label": "Max Length",
+          "type": "number",
+          "description": "Maximum number of characters",
+          "min": 1
+        },
+        {
+          "name": "isReversible",
+          "label": "Reversible (encrypt at rest)",
+          "type": "boolean",
+          "description": "When enabled, the value is encrypted (ciphertext) instead of one-way hashed. Use for credentials that must be read back (e.g. database passwords). Default: false (irreversible hash).",
+          "defaultValue": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "apiKey",
+    "label": "API Key",
+    "color": "amber",
+    "icon": "KeyRound",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Generate and store Gradian API keys (sk-gr-*) with masked display after save.",
+    "usecase": "Service credentials, integration keys, and other secrets that must not be re-read in full.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ApiKeyInput.tsx"
+  },
+  {
+    "id": "number",
+    "label": "Number",
+    "color": "teal",
+    "icon": "Hash",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Numeric input with constraints.",
+    "usecase": "Collect integers or floats, quantities, prices, measurements, counts, ratings.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/NumberInput.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "showThousandSeparator",
+          "label": "Show Thousand Separator",
+          "type": "boolean",
+          "description": "Format numbers with thousand separators (e.g., 1,000). Turn off for IDs or codes that must stay unformatted.",
+          "defaultValue": true
+        },
+        {
+          "name": "decimalPoints",
+          "label": "Decimal Points",
+          "type": "number",
+          "description": "Number of decimal places (0-10, leave empty for no limit)",
+          "min": 0,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "name": "decimalPointIsMandatory",
+          "label": "Fixed Decimal Width",
+          "type": "boolean",
+          "description": "When enabled, values are always shown with exactly the configured decimal places (e.g. 12.50000). When disabled, users may enter up to that many decimals and trailing zeros are omitted (e.g. 12.512 or 12.5123).",
+          "defaultValue": false
+        },
+        {
+          "name": "allowNegative",
+          "label": "Allow Negative Numbers",
+          "type": "boolean",
+          "description": "Allow negative number input",
+          "defaultValue": true
+        },
+        {
+          "name": "min",
+          "label": "Minimum Value",
+          "type": "number",
+          "description": "Minimum allowed value"
+        },
+        {
+          "name": "max",
+          "label": "Maximum Value",
+          "type": "number",
+          "description": "Maximum allowed value"
+        },
+        {
+          "name": "step",
+          "label": "Step",
+          "type": "number",
+          "description": "Step increment for number input",
+          "defaultValue": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "date",
+    "label": "Date",
+    "color": "lime",
+    "icon": "Calendar",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Shadcn-style calendar picker with single/range mode, optional Apply, time inputs, presets, and disabled days.",
+    "usecase": "Rich date/range selection with locale, time, presets; replaces native date input with calendar UI.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/DatePickerCalendar.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "min",
+          "label": "Minimum Date",
+          "type": "date",
+          "description": "Minimum selectable date (YYYY-MM-DD)"
+        },
+        {
+          "name": "max",
+          "label": "Maximum Date",
+          "type": "date",
+          "description": "Maximum selectable date (YYYY-MM-DD)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "datetime",
+    "label": "Date Time",
+    "color": "lime",
+    "icon": "Clock",
+    "category": "form-elements",
+    "description": "Date and time picker (DatePickerCalendar, single mode with time, Apply to confirm).",
+    "usecase": "Pick date-time values, timestamps, scheduled events, appointment times.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/DatePickerCalendar.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "min",
+          "label": "Minimum Date",
+          "type": "date",
+          "description": "Minimum selectable date (YYYY-MM-DD)"
+        },
+        {
+          "name": "max",
+          "label": "Maximum Date",
+          "type": "date",
+          "description": "Maximum selectable date (YYYY-MM-DD)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "textarea",
+    "label": "Textarea",
+    "color": "sky",
+    "icon": "FileText",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Multiline text input.",
+    "usecase": "Descriptions and notes, long-form content, comments, instructions.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Textarea.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "rows",
+          "label": "Rows",
+          "type": "number",
+          "description": "Number of visible rows",
+          "defaultValue": 4,
+          "min": 1,
+          "max": 20
+        },
+        {
+          "name": "maxLength",
+          "label": "Max Length",
+          "type": "number",
+          "description": "Maximum number of characters",
+          "min": 1
+        },
+        {
+          "name": "autoResize",
+          "label": "Auto Resize",
+          "type": "boolean",
+          "description": "Automatically resize based on content",
+          "defaultValue": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "markdown-input",
+    "label": "Markdown",
+    "color": "indigo",
+    "icon": "FileCode",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Multiline text input optimized for markdown content with syntax highlighting support.",
+    "usecase": "Markdown content, documentation, formatted text, system prompts, code documentation.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/MarkdownInput.tsx",
+    "demoUrl": "/ui/components/markdown",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "rows",
+          "label": "Rows",
+          "type": "number",
+          "description": "Number of visible rows",
+          "defaultValue": 5,
+          "min": 1,
+          "max": 20
+        },
+        {
+          "name": "maxLength",
+          "label": "Max Length",
+          "type": "number",
+          "description": "Maximum number of characters",
+          "min": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "select",
+    "label": "Select",
+    "color": "violet",
+    "icon": "ChevronDown",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Select input supporting badges/options.",
+    "usecase": "Choose from a list, status selection, category selection, single choice options.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Select.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "allowSearch",
+          "label": "Allow Search",
+          "type": "boolean",
+          "description": "Enable search functionality in dropdown",
+          "defaultValue": false
+        },
+        {
+          "name": "allowClear",
+          "label": "Allow Clear",
+          "type": "boolean",
+          "description": "Show clear button to reset selection",
+          "defaultValue": false
+        },
+        {
+          "name": "multiple",
+          "label": "Multiple Selection",
+          "type": "boolean",
+          "description": "Allow selecting multiple options",
+          "defaultValue": false
+        },
+        {
+          "name": "maxSelections",
+          "label": "Max Selections",
+          "type": "number",
+          "description": "Maximum number of selections (for multiple select)",
+          "min": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "multi-select",
+    "label": "MultiSelect",
+    "color": "violet",
+    "icon": "CheckSquare",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Multi-select input supporting badges/options with search and grouped options.",
+    "usecase": "Choose multiple items from a list, tag selection, multiple category selection, feature flags.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/MultiSelect.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "maxCount",
+          "label": "Max Selections",
+          "type": "number",
+          "description": "Maximum number of selections allowed",
+          "min": 1
+        },
+        {
+          "name": "maxSelections",
+          "label": "Max Selections (Alternative)",
+          "type": "number",
+          "description": "Alternative prop name for maximum number of selections",
+          "min": 1
+        },
+        {
+          "name": "schemaId",
+          "label": "Schema ID",
+          "type": "string",
+          "description": "Schema ID to fetch options from (e.g., 'users', 'companies')"
+        },
+        {
+          "name": "sourceUrl",
+          "label": "Source URL",
+          "type": "string",
+          "description": "URL to fetch options from (overrides schemaId if both provided)"
+        },
+        {
+          "name": "queryParams",
+          "label": "Query Parameters",
+          "type": "object",
+          "description": "Query parameters for fetching options"
+        },
+        {
+          "name": "transform",
+          "label": "Transform Function",
+          "type": "string",
+          "description": "Transform function to convert API response to option format (as code string)"
+        },
+        {
+          "name": "sortType",
+          "label": "Sort Type",
+          "type": "select",
+          "description": "Sort order for options",
+          "options": [
+            {
+              "value": "ASC",
+              "label": "Ascending"
+            },
+            {
+              "value": "DESC",
+              "label": "Descending"
+            },
+            {
+              "value": null,
+              "label": "No Sorting"
+            }
+          ]
+        },
+        {
+          "name": "columnMap",
+          "label": "Column Map",
+          "type": "object",
+          "description": "Column mapping configuration for API requests"
+        },
+        {
+          "name": "variant",
+          "label": "Variant",
+          "type": "select",
+          "description": "Visual variant of the multi-select",
+          "defaultValue": "default",
+          "options": [
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary"
+            },
+            {
+              "value": "destructive",
+              "label": "Destructive"
+            },
+            {
+              "value": "inverted",
+              "label": "Inverted"
+            }
+          ]
+        },
+        {
+          "name": "searchable",
+          "label": "Searchable",
+          "type": "boolean",
+          "description": "Enable search functionality in dropdown",
+          "defaultValue": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "checkbox-list",
+    "label": "CheckboxList",
+    "color": "purple",
+    "icon": "SquareCheck",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Checklist for multiple selections.",
+    "usecase": "Multiple booleans/options, tags selection, feature flags, permissions.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/CheckboxList.tsx"
+  },
+  {
+    "id": "badge-selector",
+    "label": "BadgeSelector",
+    "color": "purple",
+    "icon": "Tags",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Badge-based selector with clickable options in a dashed container and single/multi selection.",
+    "usecase": "Tag picking, category selection, selecting entities/options as badges.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/BadgeSelector.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "allowMultiple",
+          "label": "Allow Multiple",
+          "type": "boolean",
+          "description": "Allow selecting multiple badges",
+          "defaultValue": false
+        },
+        {
+          "name": "sourceUrl",
+          "label": "Source URL",
+          "type": "string",
+          "description": "URL to fetch badge options from"
+        },
+        {
+          "name": "queryParams",
+          "label": "Query Parameters",
+          "type": "object",
+          "description": "Query parameters for fetching options"
+        }
+      ]
+    }
+  },
+  {
+    "id": "color-picker",
+    "label": "ColorPicker",
+    "color": "rose",
+    "icon": "Palette",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Color picker input with previews.",
+    "usecase": "Select theme or status colors, branding, visual customization.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ColorPicker.tsx"
+  },
+  {
+    "id": "shape-picker",
+    "label": "ShapePicker",
+    "color": "indigo",
+    "icon": "Diamond",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Shape picker input with predefined shape options.",
+    "usecase": "Select visual shape for graph nodes, entity type display, and UI categorization.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ShapePicker.tsx"
+  },
+  {
+    "id": "icon",
+    "label": "IconInput",
+    "color": "amber",
+    "icon": "Star",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Icon chooser input integrated with Lucide icon set.",
+    "usecase": "Pick an icon when configuring entities or UI, visual identifiers.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/IconInput.tsx"
+  },
+  {
+    "id": "switch",
+    "label": "Switch",
+    "color": "emerald",
+    "icon": "ToggleRight",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Boolean toggle switch.",
+    "usecase": "Enable/disable flags, on/off settings, feature toggles.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Switch.tsx"
+  },
+  {
+    "id": "checkbox",
+    "label": "Checkbox",
+    "color": "purple",
+    "icon": "CheckSquare",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Single checkbox input.",
+    "usecase": "Single boolean, agreement checkboxes, terms acceptance.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Checkbox.tsx"
+  },
+  {
+    "id": "toggle",
+    "label": "Toggle",
+    "color": "emerald",
+    "icon": "ToggleLeft",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Toggle button.",
+    "usecase": "Alternative to switch, compact boolean controls.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Toggle.tsx"
+  },
+  {
+    "id": "toggle-group",
+    "label": "ToggleGroup",
+    "color": "emerald",
+    "icon": "LayoutGrid",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Exclusive or multi toggle groups.",
+    "usecase": "Segmented controls, view switchers, filter toggles.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ToggleGroup.tsx"
+  },
+  {
+    "id": "slider",
+    "label": "Slider",
+    "color": "orange",
+    "icon": "Sliders",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Slider input for continuous values.",
+    "usecase": "Pick numeric ranges/values, volume controls, progress indicators, rating scales.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Slider.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "min",
+          "label": "Minimum Value",
+          "type": "number",
+          "description": "Minimum value (or exponent lower bound when step type is powers of two)",
+          "defaultValue": 0
+        },
+        {
+          "name": "max",
+          "label": "Maximum Value",
+          "type": "number",
+          "description": "Maximum value (or exponent upper bound when step type is powers of two)",
+          "defaultValue": 100
+        },
+        {
+          "name": "step",
+          "label": "Step",
+          "type": "number",
+          "description": "Step increment (exponent step is 1 for two-powers mode)",
+          "defaultValue": 1
+        },
+        {
+          "name": "stepType",
+          "label": "Step type",
+          "type": "select",
+          "description": "Linear range, or store 2^n with min/max as exponent bounds",
+          "defaultValue": "default",
+          "options": [
+            {
+              "value": "default",
+              "label": "Linear"
+            },
+            {
+              "value": "twoPowers",
+              "label": "Powers of two (2^n)"
+            }
+          ]
+        },
+        {
+          "name": "showMarkers",
+          "label": "Show step markers",
+          "type": "boolean",
+          "description": "Show tick marks at each step on the track",
+          "defaultValue": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "allocation-slider",
+    "label": "Allocation Slider",
+    "color": "violet",
+    "icon": "PieChart",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Multi-segment allocation bar with lockable ratios, total input, and JSON value. Items from a parameter group, target schema, sourceUrl, or static options.",
+    "usecase": "Budget splits, cost allocation, capacity mix, weighted priority across parameter-group items.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/AllocationSlider.tsx",
+    "demoUrl": "/ui/components/form-elements",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "referenceEntityId",
+          "label": "Parameter Group ID",
+          "type": "string",
+          "description": "Parameter group id (or {{formData.*}} template). Loads parameter-items via HAS_PARAMETER_ITEM."
+        },
+        {
+          "name": "parameterGroupId",
+          "label": "Parameter Group ID (alias)",
+          "type": "string",
+          "description": "Alias for referenceEntityId"
+        },
+        {
+          "name": "targetSchema",
+          "label": "Target Schema",
+          "type": "string",
+          "description": "Load allocation items from /api/data/{schemaId} when no parameter group / sourceUrl is set"
+        },
+        {
+          "name": "sourceUrl",
+          "label": "Source URL",
+          "type": "string",
+          "description": "Custom options URL (supports {{formData.*}}). Overrides parameter-group URL when set."
+        },
+        {
+          "name": "currencyPrefix",
+          "label": "Currency Prefix",
+          "type": "string",
+          "description": "Prefix shown on total and amounts (e.g. $)",
+          "defaultValue": ""
+        },
+        {
+          "name": "currencySuffix",
+          "label": "Currency Suffix",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "name": "defaultTotal",
+          "label": "Default Total",
+          "type": "number",
+          "defaultValue": 0
+        },
+        {
+          "name": "minRatio",
+          "label": "Minimum Ratio",
+          "type": "number",
+          "description": "Minimum share per unlocked segment (0–0.5)",
+          "defaultValue": 0.01
+        },
+        {
+          "name": "showReset",
+          "label": "Show Reset",
+          "type": "boolean",
+          "defaultValue": true
+        },
+        {
+          "name": "showPercentOnBar",
+          "label": "Show Percent On Bar",
+          "type": "boolean",
+          "defaultValue": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "signature-pad",
+    "label": "Signature Pad",
+    "color": "violet",
+    "icon": "PenLine",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Canvas-based signature capture with optional lock, undo/redo, color, eraser, and PNG export.",
+    "usecase": "Consent forms, agreements, approvals, and any form requiring a drawn signature.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/SignaturePad.tsx",
+    "demoUrl": "/ui/components/signature-pad",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "enableLock",
+          "label": "Enable Lock",
+          "type": "boolean",
+          "description": "Show lock/unlock toggle to prevent further changes after signing",
+          "defaultValue": false
+        },
+        {
+          "name": "enableExportPng",
+          "label": "Enable Export PNG",
+          "type": "boolean",
+          "description": "Show button to download signature as PNG",
+          "defaultValue": false
+        },
+        {
+          "name": "enableChangeColor",
+          "label": "Enable Change Color",
+          "type": "boolean",
+          "description": "Show color picker for stroke color",
+          "defaultValue": false
+        },
+        {
+          "name": "enableEraser",
+          "label": "Enable Eraser",
+          "type": "boolean",
+          "description": "Show eraser tool to remove strokes",
+          "defaultValue": false
+        },
+        {
+          "name": "enableRawData",
+          "label": "Enable Raw Data Preview",
+          "type": "boolean",
+          "description": "Show a JSON preview of the last signature point under the canvas",
+          "defaultValue": false
+        },
+        {
+          "name": "exportWithBackground",
+          "label": "Export PNG with background",
+          "type": "boolean",
+          "description": "When true, exported PNG includes the canvas background (e.g. white). Default false = transparent background.",
+          "defaultValue": false
+        },
+        {
+          "name": "enableUserBaseLog",
+          "label": "Enable user-based log",
+          "type": "boolean",
+          "description": "When enabled (with raw data), raw data includes userId and timestamps as ISO strings for querying.",
+          "defaultValue": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "barcode-scanner",
+    "label": "Barcode Scanner",
+    "color": "teal",
+    "icon": "ScanBarcode",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Camera-based barcode and QR scanner with single and multi-scan modes, JSON export, and quantity editing.",
+    "usecase": "Inventory, checkout, asset tracking, form input for codes.",
+    "directory": "src/gradian-ui/communication/barcode-scanner/components/BarcodeScannerWrapper.tsx",
+    "demoUrl": "/ui/components/barcode-scanner"
+  },
+  {
+    "id": "swipe-button",
+    "label": "SwipeButton",
+    "color": "emerald",
+    "icon": "Swipe",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Swipe-to-confirm button with success, warning, and error variants.",
+    "usecase": "Destructive confirmations (delete), important saves, or guarded actions that require an intentional swipe gesture.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/SwipeButton.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "variant",
+          "label": "Variant",
+          "type": "select",
+          "description": "Visual style and intent of the swipe button",
+          "defaultValue": "success",
+          "options": [
+            {
+              "value": "success",
+              "label": "Success (confirm/save)"
+            },
+            {
+              "value": "warning",
+              "label": "Warning (risky change)"
+            },
+            {
+              "value": "error",
+              "label": "Error (destructive/delete)"
+            }
+          ]
+        },
+        {
+          "name": "icon",
+          "label": "Icon",
+          "type": "string",
+          "description": "Lucide icon name to show next to the text (e.g. \"Save\", \"Trash2\")"
+        },
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "description": "Label text inside the swipe track (defaults to field label or \"Swipe to confirm\")"
+        },
+        {
+          "name": "validationDuration",
+          "label": "Validation Duration (ms)",
+          "type": "number",
+          "description": "How long the validated state is shown before auto-reset",
+          "defaultValue": 1600,
+          "min": 500,
+          "max": 10000,
+          "step": 100
+        }
+      ]
+    }
+  },
+  {
+    "id": "coupon",
+    "label": "Coupon Reveal",
+    "color": "violet",
+    "icon": "Ticket",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Peel-to-reveal coupon sticker with copy-to-clipboard. Uses theme primary colors.",
+    "usecase": "Promo codes, invite codes, discount vouchers, one-time reveal codes on forms and landing surfaces.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/CouponReveal.tsx",
+    "demoUrl": "/ui/components/form-elements",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "frontText",
+          "label": "Front Text",
+          "type": "string",
+          "description": "Text on the sticker cover before peel",
+          "defaultValue": "Reveal Coupon Code"
+        },
+        {
+          "name": "backText",
+          "label": "Back Text",
+          "type": "string",
+          "description": "Hint shown under the sticker before hover/peel",
+          "defaultValue": "Here's your coupon code!"
+        },
+        {
+          "name": "couponCode",
+          "label": "Coupon Code",
+          "type": "string",
+          "description": "Fallback code when field value is empty",
+          "defaultValue": "GRADIAN20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tag",
+    "label": "Tag",
+    "color": "cyan",
+    "icon": "Tags",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Tag input with badge display for multiple values.",
+    "usecase": "Email addresses, tags, labels, and multiple selections.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/TagInput.tsx"
+  },
+  {
+    "id": "list",
+    "label": "List",
+    "color": "indigo",
+    "icon": "List",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Drag-and-drop list with inline editing for arrays of text items. Use component id: list (or list-input as alias).",
+    "usecase": "Annotations, tags, notes, ordered lists, free-form array of strings.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ListInput.tsx"
+  },
+  {
+    "id": "key-value",
+    "label": "KeyValueInput",
+    "color": "violet",
+    "icon": "ListPlus",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Editable key/value row list with optional active toggles and delete actions. Values are { id, enabled, key, value }.",
+    "usecase": "HTTP query params, request headers, metadata maps, environment variables, and configurable key/value pairs.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/KeyValueInput.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "description": "Optional heading shown above the editor"
+        },
+        {
+          "name": "description",
+          "label": "Description",
+          "type": "string",
+          "description": "Optional helper text shown below the title"
+        },
+        {
+          "name": "keyPlaceholder",
+          "label": "Key Placeholder",
+          "type": "string",
+          "description": "Placeholder for the key input",
+          "defaultValue": "Key"
+        },
+        {
+          "name": "valuePlaceholder",
+          "label": "Value Placeholder",
+          "type": "string",
+          "description": "Placeholder for the value input",
+          "defaultValue": "Value"
+        },
+        {
+          "name": "showActiveToggle",
+          "label": "Show Active Toggle",
+          "type": "boolean",
+          "description": "Show an enabled/disabled checkbox for each row",
+          "defaultValue": true
+        },
+        {
+          "name": "defaultViewMode",
+          "label": "Default View Mode",
+          "type": "select",
+          "description": "Initial rendering mode for the key/value input",
+          "defaultValue": "free-mode",
+          "options": [
+            {
+              "value": "free-mode",
+              "label": "Free Mode"
+            },
+            {
+              "value": "data-entry",
+              "label": "Data Entry"
+            },
+            {
+              "value": "edit",
+              "label": "Design Mode"
+            },
+            {
+              "value": "view",
+              "label": "View"
+            }
+          ]
+        },
+        {
+          "name": "enableChangeMode",
+          "label": "Enable Change Mode",
+          "type": "boolean",
+          "description": "Allow users to switch between free, edit, data-entry, and view modes",
+          "defaultValue": false
+        },
+        {
+          "name": "allowedComponentTypes",
+          "label": "Allowed Component Types",
+          "type": "string",
+          "description": "Comma-separated design-mode component ids (e.g. text, textarea, number, date, datetime, switch). Empty means every component."
+        },
+        {
+          "name": "referenceEntityId",
+          "label": "Reference Entity ID",
+          "type": "string",
+          "description": "Optional checklist-groups entity ID to fetch checklist rows from"
+        },
+        {
+          "name": "targetSchema",
+          "label": "Target Schema",
+          "type": "string",
+          "description": "Schema used for the referenced checklist fetch",
+          "defaultValue": "checklist-groups"
+        },
+        {
+          "name": "showNotApplicable",
+          "label": "Show Not Applicable Switch",
+          "type": "boolean",
+          "description": "When enabled, the user must add at least one record or mark the field as Not Applicable before submit.",
+          "defaultValue": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "checklist",
+    "label": "Checklist",
+    "color": "emerald",
+    "icon": "ListChecks",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "List of items with checkboxes and optional reorder. Values are { id, label, checked }.",
+    "usecase": "Tasks, to-dos, checklist items with done/not-done state.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ListInput.tsx"
+  },
+  {
+    "id": "rating",
+    "label": "Rating",
+    "color": "yellow",
+    "icon": "Star",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Star rating input.",
+    "usecase": "Feedback and reviews, quality ratings, satisfaction scores.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Rating.tsx"
+  },
+  {
+    "id": "name",
+    "label": "Name",
+    "color": "sky",
+    "icon": "Type",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Name input with customizable format.",
+    "usecase": "Person names, customizable name fields.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/NameInput.tsx"
+  },
+  {
+    "id": "button",
+    "label": "Button",
+    "color": "indigo",
+    "icon": "MousePointerClick",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Button component.",
+    "usecase": "Action buttons, form submissions.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Button.tsx"
+  },
+  {
+    "id": "radio",
+    "label": "RadioGroup",
+    "color": "purple",
+    "icon": "CircleDot",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Radio buttons group.",
+    "usecase": "Pick one option from a small set, mutually exclusive choices.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/RadioGroup.tsx"
+  },
+  {
+    "id": "radio-toggle",
+    "label": "Radio Toggle",
+    "color": "violet",
+    "icon": "ListChecks",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Card-style radio list for single-choice selection.",
+    "usecase": "Pick one option with labels and descriptions; surveys, person pickers, structured choices.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/RadioToggleInput.tsx"
+  },
+  {
+    "id": "file",
+    "label": "File",
+    "color": "zinc",
+    "icon": "Paperclip",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "File upload input.",
+    "usecase": "Upload files and attachments, document management, media uploads.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/FileInput.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "enableDragAndDrop",
+          "label": "Enable drag and drop",
+          "type": "boolean",
+          "description": "Show a large drop zone with drag-and-drop instead of the native file picker button only.",
+          "defaultValue": false
+        },
+        {
+          "name": "accept",
+          "label": "Accepted file types",
+          "type": "string",
+          "description": "MIME types or extensions (e.g. image/*,.pdf,.docx). Leave empty for any file."
+        },
+        {
+          "name": "multiple",
+          "label": "Allow multiple files",
+          "type": "boolean",
+          "description": "Allow selecting more than one file.",
+          "defaultValue": false
+        },
+        {
+          "name": "maxFileSize",
+          "label": "Max file size (bytes)",
+          "type": "number",
+          "description": "Maximum size per file in bytes (e.g. 5242880 for 5 MB).",
+          "min": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "otp",
+    "label": "OTP",
+    "color": "fuchsia",
+    "icon": "Keyboard",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "One-time-password input with slots.",
+    "usecase": "Verification codes, 2FA, security tokens.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/OTPInput.tsx"
+  },
+  {
+    "id": "image-text",
+    "label": "ImageText",
+    "color": "pink",
+    "icon": "Image",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Image with text overlay.",
+    "usecase": "Display images with text content.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ImageText.tsx"
+  },
+  {
+    "id": "image-viewer",
+    "label": "ImageViewer",
+    "color": "pink",
+    "icon": "Image",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Image display component.",
+    "usecase": "Displaying images from URLs or base64 content.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ImageViewer.tsx"
+  },
+  {
+    "id": "gallery-viewer",
+    "label": "GalleryViewer",
+    "color": "pink",
+    "icon": "Images",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Expandable multi-image gallery with hover stretch and lightbox navigation.",
+    "usecase": "Photo strips, media galleries, markdown ```gallery``` embeds, webpage gallery blocks.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/GalleryViewer.tsx",
+    "demoUrl": "/ui/components/gallery"
+  },
+  {
+    "id": "avatar",
+    "label": "Avatar",
+    "color": "pink",
+    "icon": "User",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Avatar display component.",
+    "usecase": "User avatars, profile pictures.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Avatar.tsx"
+  },
+  {
+    "id": "input",
+    "label": "Input",
+    "color": "slate",
+    "icon": "Type",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Generic input component.",
+    "usecase": "Custom input needs.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Input.tsx"
+  },
+  {
+    "id": "countdown",
+    "label": "Countdown",
+    "color": "red",
+    "icon": "Timer",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Countdown timer.",
+    "usecase": "Time-based countdowns, deadlines.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Countdown.tsx"
+  },
+  {
+    "id": "schedule",
+    "label": "Schedule",
+    "color": "sky",
+    "icon": "CalendarClock",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Recurring schedule picker. Stores a 5-field cron expression and shows a translated human-readable summary.",
+    "usecase": "Job schedules, recurring tasks, bulk orchestration triggers, reminder cadences.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ScheduleInput.tsx",
+    "demoUrl": "/ui/components/form-elements",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "allowClear",
+          "label": "Allow Clear",
+          "type": "boolean",
+          "defaultValue": true,
+          "description": "Show a clear control to remove the schedule"
+        }
+      ]
+    }
+  },
+  {
+    "id": "language-selector",
+    "label": "LanguageSelector",
+    "color": "blue",
+    "icon": "Languages",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Language selection dropdown.",
+    "usecase": "Selecting languages, translation settings.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/LanguageSelector.tsx"
+  },
+  {
+    "id": "badge",
+    "label": "Badge",
+    "color": "gray",
+    "icon": "Tag",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Badge display component.",
+    "usecase": "Display badges, labels, tags.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Badge.tsx"
+  },
+  {
+    "id": "sortable-selector",
+    "label": "SortableSelector",
+    "color": "slate",
+    "icon": "MoveVertical",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Sortable list selector for ordering selected items.",
+    "usecase": "Order fields, steps, or preferences.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/SortableSelector.tsx"
+  },
+  {
+    "id": "graph",
+    "label": "Graph",
+    "color": "violet",
+    "icon": "Waypoints",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Embedded graph field that stores a graph-designer id and opens the graph designer in a new tab.",
+    "usecase": "Link a record to a graph-designers item, visualize related flow/relationships, and edit graph contextually.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/GraphInput.tsx",
+    "demoUrl": "/builder/graph-designer"
+  },
+  {
+    "id": "template-designer",
+    "label": "Template Designer",
+    "color": "violet",
+    "icon": "LayoutTemplate",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Embedded template field that stores a template-designers id, opens the template designer, and renders fillable sections.",
+    "usecase": "Link document-template-versions to a design and fill target-schema / checklist sections with graph-backed edges.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/TemplateDesignerInput.tsx",
+    "demoUrl": "/builder/template-designer"
+  },
+
+  {
+    "id": "end-line",
+    "label": "EndLine",
+    "color": "emerald",
+    "icon": "Minus",
+    "category": "layout",
+    "useInRAG": false,
+    "description": "End-of-list indicator component with a subtle separator UI.",
+    "usecase": "Show the end of paginated lists or grids.",
+    "directory": "src/gradian-ui/layout/end-line/components/EndLine.tsx"
+  },
+  {
+    "id": "sidebar",
+    "label": "Sidebar",
+    "color": "slate",
+    "icon": "PanelLeft",
+    "category": "layout",
+    "useInRAG": false,
+    "description": "Sidebar container with navigation.",
+    "usecase": "App shell layout.",
+    "directory": "src/gradian-ui/layout/sidebar/components/Sidebar.tsx"
+  },
+  {
+    "id": "header",
+    "label": "Header",
+    "color": "slate",
+    "icon": "PanelTop",
+    "category": "layout",
+    "useInRAG": false,
+    "description": "App header with actions.",
+    "usecase": "App shell layout.",
+    "directory": "src/gradian-ui/layout/header/components/Header.tsx"
+  },
+  {
+    "id": "go-to-top",
+    "label": "GoToTop",
+    "color": "slate",
+    "icon": "ChevronUp",
+    "category": "layout",
+    "useInRAG": false,
+    "description": "Scroll to top floating action.",
+    "usecase": "Long pages and docs.",
+    "directory": "src/gradian-ui/layout/go-to-top/components/GoToTop.tsx"
+  },
+  {
+    "id": "view-switcher",
+    "label": "ViewSwitcher",
+    "color": "blue",
+    "icon": "LayoutGrid",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Switch between table/card/list views.",
+    "usecase": "Data browsing UX.",
+    "directory": "src/gradian-ui/data-display/components/ViewSwitcher.tsx"
+  },
+  {
+    "id": "data-table",
+    "label": "DataTable",
+    "color": "blue",
+    "icon": "Table",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Configurable data table with pagination and aggregation.",
+    "usecase": "Tabular data.",
+    "directory": "src/gradian-ui/data-display/components/DataTable.tsx"
+  },
+  {
+    "id": "dynamic-card",
+    "label": "DynamicCard",
+    "color": "blue",
+    "icon": "LayoutPanelTop",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Schema-driven card renderer.",
+    "usecase": "Summaries and dashboards.",
+    "directory": "src/gradian-ui/data-display/components/DynamicCard.tsx"
+  },
+  {
+    "id": "dynamic-list",
+    "label": "DynamicList",
+    "color": "blue",
+    "icon": "List",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Schema-driven list renderer.",
+    "usecase": "Collections preview.",
+    "directory": "src/gradian-ui/data-display/components/DynamicList.tsx"
+  },
+  {
+    "id": "dynamic-detail-page",
+    "label": "DynamicDetailPageRenderer",
+    "color": "blue",
+    "icon": "FileText",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Schema-driven detail page renderer.",
+    "usecase": "Entity profiles/details.",
+    "directory": "src/gradian-ui/data-display/components/DynamicDetailPageRenderer.tsx"
+  },
+  {
+    "id": "stacking-cards",
+    "label": "StackingCards",
+    "color": "violet",
+    "icon": "Layers",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Scroll-driven sticky card stack with overlay transitions and image zoom. Random geometric SVG art when no image URL is set.",
+    "usecase": "Feature showcases, team profiles, portfolio highlights, and narrative scroll sections in markdown or webpages.",
+    "directory": "src/gradian-ui/data-display/stacking-cards/components/StackingCards.tsx",
+    "demoUrl": "/ui/components/ui-viewer"
+  },
+  {
+    "id": "phase-roadmap",
+    "label": "PhaseRoadmap",
+    "color": "sky",
+    "icon": "Route",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Vertical phased delivery roadmap with tinted phase headers, item grids, and arrow connectors. YAML-driven via ```ui phase-roadmap fences.",
+    "usecase": "Program roadmaps, rollout plans, and multi-phase delivery narratives in markdown or the UI viewer.",
+    "directory": "src/components/ui/phase-roadmap.tsx",
+    "demoUrl": "/ui/components/ui-viewer"
+  },
+  {
+    "id": "ticket-card",
+    "label": "TicketCard",
+    "color": "violet",
+    "icon": "Ticket",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Composable ticket-style card with header, content, badge, and footer supporting QR, barcode, and DataMatrix.",
+    "usecase": "Receipts, confirmations, GS1 details, and any ticket-style summary with a scannable code.",
+    "directory": "src/gradian-ui/data-display/ticket-card/TicketCardWrapper.tsx",
+    "demoUrl": "/ui/components/ticket-card"
+  },
+  {
+    "id": "presentation-slider",
+    "label": "PresentationSlider",
+    "color": "violet",
+    "icon": "Presentation",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Gamma-style presentation slider with narrative and analytics slides using dashboard chart/KPI renderers.",
+    "usecase": "Executive decks, QBRs, and data-driven slide presentations with live charts.",
+    "directory": "src/gradian-ui/data-display/presentation-slider/components/PresentationSliderWrapper.tsx",
+    "demoUrl": "/ui/components/presentation-slider"
+  },
+  {
+    "id": "mega-calendar",
+    "label": "MegaCalendar",
+    "color": "violet",
+    "icon": "CalendarDays",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Schema-driven calendar with Canvas and Timeline views, powerful sidebar filters, and per-day agenda drawer.",
+    "usecase": "Task calendars, planning, team schedules, status/entity-type filtered timelines.",
+    "directory": "src/gradian-ui/mega-calendar/components/MegaCalendarWrapper.tsx",
+    "demoUrl": "/ui/components/mega-calendar"
+  },
+  {
+    "id": "presentation-slider-input",
+    "label": "PresentationSliderInput",
+    "color": "violet",
+    "icon": "Presentation",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Form field that previews a presentation deck or links to deck id for full editor.",
+    "usecase": "Attach slide decks to records and open the presentation editor.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/PresentationSliderInput.tsx",
+    "demoUrl": "/ui/components/presentation-slider",
+    "configSchema": {
+      "fields": [
+        { "name": "showToolbar", "type": "boolean", "label": "Show toolbar", "defaultValue": true },
+        { "name": "showPageNavigation", "type": "boolean", "label": "Show page navigation", "defaultValue": true },
+        { "name": "allowFullscreen", "type": "boolean", "label": "Allow fullscreen", "defaultValue": true }
+      ]
+    }
+  },
+  {
+    "id": "kpi-indicator",
+    "label": "KPIIndicator",
+    "color": "rose",
+    "icon": "Gauge",
+    "category": "analytics",
+    "useInRAG": false,
+    "description": "KPI indicator tile.",
+    "usecase": "Dashboards and metrics.",
+    "directory": "src/gradian-ui/analytics/indicators/kpi-indicator/components/KPIIndicator.tsx"
+  },
+  {
+    "id": "line-chart",
+    "label": "LineChart",
+    "color": "rose",
+    "icon": "LineChart",
+    "category": "analytics",
+    "useInRAG": false,
+    "description": "Line chart component.",
+    "usecase": "Trend visualization.",
+    "directory": "src/gradian-ui/analytics/charts/line/components/LineChart.tsx"
+  },
+  {
+    "id": "segment-bar-chart",
+    "label": "SegmentBarChart",
+    "color": "emerald",
+    "icon": "ChartBarStacked",
+    "category": "analytics",
+    "useInRAG": true,
+    "description": "Stacked horizontal composition bar with summary badge, legend icons, and per-segment hover tooltips.",
+    "usecase": "Sentiment mix, status distribution, category share, or any multi-part breakdown rendered via ```analytics type: segmentBar```.",
+    "directory": "src/gradian-ui/analytics/charts/segment-bar/components/SegmentBarChart.tsx",
+    "demoUrl": "/ui/components/analytics"
+  },
+  {
+    "id": "calendar-modern-chart",
+    "label": "CalendarModernChart",
+    "color": "teal",
+    "icon": "CalendarDays",
+    "category": "analytics",
+    "useInRAG": true,
+    "description": "Year activity heat map that morphs into an isometric skyline with streak stats, light/dark palettes, and optional YAML indicator chips.",
+    "usecase": "Daily intensity over a year via ```analytics componentType: calendarModern``` with date/value rows and optional indicators.",
+    "directory": "src/gradian-ui/analytics/charts/calendar-modern/components/CalendarModernChart.tsx",
+    "demoUrl": "/ui/components/analytics"
+  },
+  {
+    "id": "activity-ring-chart",
+    "label": "ActivityRingChart",
+    "color": "rose",
+    "icon": "Target",
+    "category": "analytics",
+    "useInRAG": true,
+    "description": "Apple-style concentric activity rings for current vs target goals with animated progress and legend.",
+    "usecase": "Daily goals, SLA rings, capacity vs quota via ```analytics componentType: activityRing``` with label/current/target rows.",
+    "directory": "src/gradian-ui/analytics/charts/activity-ring/components/ActivityRingChart.tsx",
+    "demoUrl": "/ui/components/analytics"
+  },
+  {
+    "id": "metro-map-chart",
+    "label": "MetroMapChart",
+    "color": "blue",
+    "icon": "TrainFront",
+    "category": "analytics",
+    "useInRAG": true,
+    "description": "Animated playable subway-style workflow map with agent-colored routes, stations, and play controls.",
+    "usecase": "Multi-agent delivery maps via ```analytics componentType: metroMap``` with agents, stations (x/y), and routes.path.",
+    "directory": "src/gradian-ui/analytics/charts/metro-map/components/MetroMapChart.tsx",
+    "demoUrl": "/ui/components/analytics"
+  },
+  {
+    "id": "trend-card-chart",
+    "label": "TrendCardChart",
+    "color": "emerald",
+    "icon": "LineChart",
+    "category": "analytics",
+    "useInRAG": true,
+    "description": "Animated hero metric card with smooth line/bar mini chart, trend badge, period selector, and peak/low/avg footer.",
+    "usecase": "Total orders, revenue pulse, active users, or any KPI with recent history via ```analytics type: trendCard```.",
+    "directory": "src/gradian-ui/analytics/charts/trend-card/components/TrendCardChart.tsx",
+    "demoUrl": "/ui/components/analytics"
+  },
+  {
+    "id": "advanced-matrix-chart",
+    "label": "AdvancedMatrixChart",
+    "color": "teal",
+    "icon": "Table2",
+    "category": "analytics",
+    "useInRAG": true,
+    "description": "Modern node/edge matrix with rich row and column headers plus chip cells for roadmaps and planning grids.",
+    "usecase": "Product roadmaps, release matrices, capability maps via ```analytics type: advancedMatrix``` with nodes + edges.",
+    "directory": "src/gradian-ui/analytics/charts/advanced-matrix/components/AdvancedMatrixChart.tsx",
+    "demoUrl": "/ui/components/analytics"
+  },
+  {
+    "id": "code-viewer",
+    "label": "CodeViewer",
+    "color": "indigo",
+    "icon": "Code",
+    "category": "shared",
+    "useInRAG": false,
+    "description": "Lightweight code block viewer with copy-to-clipboard.",
+    "usecase": "Embed snippets and configuration examples in documentation.",
+    "directory": "src/gradian-ui/shared/components/CodeViewer.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "programmingLanguage",
+          "label": "Programming Language",
+          "type": "select",
+          "description": "Code language for syntax highlighting",
+          "defaultValue": "ts",
+          "options": [
+            {
+              "value": "ts",
+              "label": "TypeScript"
+            },
+            {
+              "value": "tsx",
+              "label": "TSX"
+            },
+            {
+              "value": "js",
+              "label": "JavaScript"
+            },
+            {
+              "value": "jsx",
+              "label": "JSX"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            },
+            {
+              "value": "yaml",
+              "label": "YAML"
+            },
+            {
+              "value": "yml",
+              "label": "YML"
+            },
+            {
+              "value": "html",
+              "label": "HTML"
+            },
+            {
+              "value": "css",
+              "label": "CSS"
+            },
+            {
+              "value": "scss",
+              "label": "SCSS"
+            },
+            {
+              "value": "python",
+              "label": "Python"
+            },
+            {
+              "value": "go",
+              "label": "Go"
+            },
+            {
+              "value": "rust",
+              "label": "Rust"
+            },
+            {
+              "value": "java",
+              "label": "Java"
+            },
+            {
+              "value": "c",
+              "label": "C"
+            },
+            {
+              "value": "cpp",
+              "label": "C++"
+            },
+            {
+              "value": "sql",
+              "label": "SQL"
+            },
+            {
+              "value": "bash",
+              "label": "Bash"
+            },
+            {
+              "value": "sh",
+              "label": "Shell"
+            },
+            {
+              "value": "shell",
+              "label": "Shell Script"
+            }
+          ]
+        },
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "description": "Title for the code block",
+          "defaultValue": "Code Snippet"
+        }
+      ]
+    }
+  },
+  {
+    "id": "json",
+    "label": "Json",
+    "color": "indigo",
+    "icon": "Braces",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "JSON editor input with validation and formatting.",
+    "usecase": "Structured data entry, API payloads, configuration JSON.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/JsonInput.tsx"
+  },
+  {
+    "id": "survey-response",
+    "label": "SurveyResponse",
+    "color": "violet",
+    "icon": "ClipboardList",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Stores survey answer JSON; table/form shows a compact icon that opens the survey response review dialog.",
+    "usecase": "Survey response payloads, answer review from lists and detail forms.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/SurveyResponseInput.tsx"
+  },
+  {
+    "id": "ai-response",
+    "label": "AiResponse",
+    "color": "violet",
+    "icon": "Sparkles",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Read-only AI builder response viewer for stored agent markdown/output with optional agent/token metadata templates.",
+    "usecase": "Show prior AI agent outputs on detail forms and review screens.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/AiBuilderResponseViewer.tsx",
+    "configSchema": {
+      "fields": [
+        { "name": "agentId", "label": "Agent ID template", "type": "string", "description": "Optional {{formData.*}} template for agent id." },
+        { "name": "outputFormat", "label": "Output format template", "type": "string" },
+        { "name": "tokenUsage", "label": "Token usage template", "type": "string" },
+        { "name": "duration", "label": "Duration template", "type": "string" },
+        { "name": "cost", "label": "Cost template", "type": "string" }
+      ]
+    }
+  },
+  {
+    "id": "ai-response-summary",
+    "label": "AiResponseSummary",
+    "color": "violet",
+    "icon": "Sparkles",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Runs an AI agent with RAG preload URLs and renders a markdown decision summary (glance or full pack via initialBody).",
+    "usecase": "Inquiry award summaries, committee-style AI briefings on detail pages.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/AiResponseSummary.tsx",
+    "configSchema": {
+      "fields": [
+        { "name": "agentId", "label": "Agent ID", "type": "string", "description": "Catalog agent id (e.g. supply-chain-committee)." },
+        { "name": "ragUrls", "label": "RAG URLs", "type": "string", "description": "JSON array of preload route configs or URL strings (supports {{formData.*}})." },
+        { "name": "initialBody", "label": "Initial body", "type": "string", "description": "JSON object for seed agent form fields, e.g. { \"summary\": true }." },
+        { "name": "userPrompt", "label": "User prompt", "type": "string" },
+        { "name": "title", "label": "Title", "type": "string" },
+        { "name": "description", "label": "Description", "type": "string" },
+        { "name": "runType", "label": "Run type", "type": "select", "options": [{ "value": "automatic", "label": "Automatic" }, { "value": "manual", "label": "Manual" }], "defaultValue": "automatic" },
+        { "name": "loadingTexts", "label": "Loading texts", "type": "string", "description": "JSON array of rotating loading phrases (strings or { translationKey / label / en|fa })." },
+        { "name": "loadingTranslationKeys", "label": "Loading translation keys", "type": "string", "description": "JSON array of translation keys for rotating loading phrases." }
+      ]
+    }
+  },
+  {
+    "id": "yaml-with-ai",
+    "label": "YamlWithAi",
+    "color": "indigo",
+    "icon": "Bot",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "YAML textarea with AI assist for operation-research algorithm payloads.",
+    "usecase": "Floor optimizer and other OR algorithm YAML inputs.",
+    "directory": "src/domains/operation-research/components/YamlWithAiInput.tsx",
+    "configSchema": {
+      "fields": [
+        { "name": "algorithmId", "label": "Algorithm ID", "type": "string", "defaultValue": "floor_optimizer" },
+        { "name": "rows", "label": "Rows", "type": "number", "defaultValue": 16 }
+      ]
+    }
+  },
+  {
+    "id": "whiteboard",
+    "label": "Whiteboard",
+    "color": "sky",
+    "icon": "Pencil",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Collaborative whiteboard canvas stored as form field JSON.",
+    "usecase": "Sketches, annotations, and freeform diagrams on records.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/WhiteboardInput.tsx"
+  },
+  {
+    "id": "whiteboard-scene",
+    "label": "WhiteboardScene",
+    "color": "sky",
+    "icon": "LayoutDashboard",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Whiteboard scene designer/viewer for whiteboardJson fields (structured scene document).",
+    "usecase": "Rich whiteboard scenes attached to entities and process docs.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/WhiteboardSceneInput.tsx"
+  },
+  {
+    "id": "video-viewer",
+    "label": "VideoViewer",
+    "color": "pink",
+    "icon": "Video",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Video display component for URLs or embedded content.",
+    "usecase": "Display video attachments, embedded players, media previews.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/VideoViewer.tsx",
+    "demoUrl": "/ui/components/video"
+  },
+  {
+    "id": "risk-action-priority",
+    "label": "Risk Action Priority",
+    "color": "rose",
+    "icon": "ShieldAlert",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "AIAG–VDA Action Priority (High/Medium/Low) from mapped Severity, Occurrence, and Detectability fields.",
+    "usecase": "FMEA risk assessments after RPN; prioritizes actions using S/O/D decision tables under ICH Q9(R1) governance.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/RiskActionPriorityField.tsx",
+    "demoUrl": "/ui/components/form-elements",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "severityField",
+          "label": "Severity field",
+          "type": "string",
+          "description": "Form field name that provides Severity (S). Prefer select/picker items with calculationValue 1–10.",
+          "defaultValue": "severity"
+        },
+        {
+          "name": "occurrenceField",
+          "label": "Occurrence field",
+          "type": "string",
+          "description": "Form field name that provides Occurrence (O).",
+          "defaultValue": "occurrence"
+        },
+        {
+          "name": "detectabilityField",
+          "label": "Detectability field",
+          "type": "string",
+          "description": "Form field name that provides Detectability / Detection (D).",
+          "defaultValue": "detectability"
+        },
+        {
+          "name": "valueProperty",
+          "label": "Score property",
+          "type": "string",
+          "description": "Property on the selected option/object used as the numeric score (default calculationValue).",
+          "defaultValue": "calculationValue"
+        }
+      ]
+    }
+  },
+  {
+    "id": "formula",
+    "label": "Formula",
+    "color": "amber",
+    "icon": "Calculator",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Formula or expression input with evaluation.",
+    "usecase": "Calculated fields, expressions, spreadsheet-like formulas.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/FormulaField.tsx",
+    "configSchema": {
+      "fields": [
+        {
+          "name": "showThousandSeparator",
+          "label": "Show Thousand Separator",
+          "type": "boolean",
+          "description": "Format numbers with thousand separators (e.g., 1,000). Turn off for IDs or codes that must stay unformatted.",
+          "defaultValue": true
+        },
+        {
+          "name": "decimalPoints",
+          "label": "Decimal Points",
+          "type": "number",
+          "description": "Number of decimal places (0-10, leave empty for no limit)",
+          "min": 0,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "name": "decimalPointIsMandatory",
+          "label": "Fixed Decimal Width",
+          "type": "boolean",
+          "description": "When enabled, values are always shown with exactly the configured decimal places (e.g. 12.50000). When disabled, trailing zeros are omitted (e.g. 12.5).",
+          "defaultValue": false
+        },
+        {
+          "name": "min",
+          "label": "Minimum Value",
+          "type": "string",
+          "description": "Minimum allowed value. Use a number or dynamic template (e.g. {{formData.quantity}})."
+        },
+        {
+          "name": "max",
+          "label": "Maximum Value",
+          "type": "string",
+          "description": "Maximum allowed value. Use a number or dynamic template (e.g. {{formData.maxQuantity}})."
+        },
+        {
+          "name": "equal",
+          "label": "Equal Value",
+          "type": "string",
+          "description": "Value must equal this bound. Use a number or dynamic template (e.g. {{formData.expectedTotal}})."
+        },
+        {
+          "name": "equalWhen",
+          "label": "Equal When (condition)",
+          "type": "string",
+          "description": "Optional. When set, equal validation runs only if this condition is truthy (e.g. {{formData.purchasePartByPartDates}} for non-empty key-value rows)."
+        },
+        {
+          "name": "caption",
+          "label": "Validation Error Caption",
+          "type": "string",
+          "description": "Translatable error shown on save when min/max/equal fails. Supports {{formData.*}} placeholders."
+        }
+      ]
+    }
+  },
+  {
+    "id": "letter-template",
+    "label": "Letter Template",
+    "color": "slate",
+    "icon": "Mail",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Reusable letter with {{parameters}}. Pick a saved template, fill chips inline, preview as plain text.",
+    "usecase": "Offer letters, correspondence, parameterized notices reused across forms and document templates.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/LetterTemplateField.tsx",
+    "demoUrl": "/ui/components/form-elements"
+  },
+  {
+    "id": "qr-code-canvas",
+    "label": "QRCodeCanvas",
+    "color": "zinc",
+    "icon": "QrCode",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "QR code generator and display canvas.",
+    "usecase": "Generate and display QR codes from URLs or text.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/QRCodeCanvas.tsx"
+  },
+  {
+    "id": "tabs",
+    "label": "Tabs",
+    "color": "blue",
+    "icon": "LayoutList",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Tabbed container for switching between panels.",
+    "usecase": "Settings panels, multi-section forms, tabbed content.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Tabs.tsx"
+  },
+  {
+    "id": "icon-box",
+    "label": "IconBox",
+    "color": "amber",
+    "icon": "Square",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Icon display box with optional label and color.",
+    "usecase": "Icon previews, category indicators, visual identifiers in forms.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/IconBox.tsx"
+  },
+  {
+    "id": "code-badge",
+    "label": "CodeBadge",
+    "color": "gray",
+    "icon": "Code",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Badge styled for code or technical labels.",
+    "usecase": "Display code snippets, tags, or technical badges.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/CodeBadge.tsx"
+  },
+  {
+    "id": "label",
+    "label": "Label",
+    "color": "slate",
+    "icon": "Tag",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Form label component for field captions.",
+    "usecase": "Field labels, section headings, form accessibility.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/Label.tsx"
+  },
+  {
+    "id": "add-button-full",
+    "label": "AddButtonFull",
+    "color": "emerald",
+    "icon": "Plus",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Full-width add button for lists and sections.",
+    "usecase": "Add item to list, add section, inline create actions.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/AddButtonFull.tsx"
+  },
+  {
+    "id": "confirmation-message",
+    "label": "ConfirmationMessage",
+    "color": "blue",
+    "icon": "MessageSquare",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Inline confirmation or status message.",
+    "usecase": "Confirmations, success/error messages within forms.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ConfirmationMessage.tsx"
+  },
+  {
+    "id": "cta",
+    "label": "CTA",
+    "color": "violet",
+    "icon": "MousePointerClick",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Call-to-action styled button.",
+    "usecase": "Primary actions, sign-up, purchase, prominent CTAs.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/CTAButton.tsx"
+  },
+  {
+    "id": "button-minimal",
+    "label": "ButtonMinimal",
+    "color": "slate",
+    "icon": "Minus",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Minimal or text-style button.",
+    "usecase": "Secondary actions, compact toolbars, low-emphasis actions.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ButtonMinimal.tsx"
+  },
+  {
+    "id": "sync-button",
+    "label": "SyncButton",
+    "color": "blue",
+    "icon": "RefreshCw",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Sync or refresh action button.",
+    "usecase": "Sync data, refresh, reload actions.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/SyncButton.tsx"
+  },
+  {
+    "id": "popup-view-switcher",
+    "label": "PopupViewSwitcher",
+    "color": "blue",
+    "icon": "LayoutGrid",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "View switcher for use in modals or popups.",
+    "usecase": "Switch table/card/list view within a modal or overlay.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/PopupViewSwitcher.tsx"
+  },
+  {
+    "id": "graph-viewer",
+    "label": "GraphViewer",
+    "color": "blue",
+    "icon": "Waypoints",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Read-only graph visualization component with layout controls and PNG export.",
+    "usecase": "Display existing relationship graphs in dashboards, detail pages, and analytics views.",
+    "directory": "src/domains/graph-designer/components/GraphViewer.tsx",
+    "demoUrl": "/ui/components/graph-viewer"
+  },
+  {
+    "id": "infographic-viewer",
+    "label": "Infographic viewer",
+    "color": "violet",
+    "icon": "BarChart3",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Render React infographic-component embeds from declarative ```infographic syntax (theme-aware, markdown-integrated).",
+    "usecase": "Preview infographic templates, test AI-generated syntax, and validate markdown ```infographic blocks.",
+    "directory": "src/app/(app)/ui/components/infographic-viewer/InfographicRenderer.tsx",
+    "demoUrl": "/ui/components/infographic-viewer"
+  },
+  {
+    "id": "infographic-components",
+    "label": "Infographic components",
+    "color": "cyan",
+    "icon": "Waypoints",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Responsive React infographic templates (YAML-driven), themed like analytics charts.",
+    "usecase": "Build process / journey visuals with ```infographic fences.",
+    "directory": "src/gradian-ui/infographic-components/index.ts",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-list-row-simple-horizontal-arrow",
+    "label": "InfographicListRowSimpleHorizontalArrow",
+    "color": "cyan",
+    "icon": "ChevronsRight",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Interlocking horizontal arrow steps with alternating labels — React remake of AntV list-row-simple-horizontal-arrow.",
+    "usecase": "Simple process rows via componentType:infographic-list-row-simple-horizontal-arrow with lists of label/desc.",
+    "directory": "src/gradian-ui/infographic-components/list-row-simple-horizontal-arrow/components/InfographicListRowSimpleHorizontalArrow.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-chart-bar-plain-text",
+    "label": "InfographicChartBarPlainText",
+    "color": "blue",
+    "icon": "ChartBar",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Horizontal pill bar chart with end values — React remake of AntV chart-bar-plain-text.",
+    "usecase": "Revenue / KPI bars via componentType:infographic-chart-bar-plain-text with values label/value/desc.",
+    "directory": "src/gradian-ui/infographic-components/chart-bar-plain-text/components/InfographicChartBarPlainText.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-chart-column-simple",
+    "label": "InfographicChartColumnSimple",
+    "color": "teal",
+    "icon": "ChartColumn",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Vertical rounded column chart with captions — React remake of AntV chart-column-simple.",
+    "usecase": "Yearly columns via componentType:infographic-chart-column-simple with values label/value/desc.",
+    "directory": "src/gradian-ui/infographic-components/chart-column-simple/components/InfographicChartColumnSimple.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-chart-line-plain-text",
+    "label": "InfographicChartLinePlainText",
+    "color": "violet",
+    "icon": "ChartLine",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Gradient line chart with area fill and point labels — React remake of AntV chart-line-plain-text.",
+    "usecase": "Trend lines via componentType:infographic-chart-line-plain-text with values label/value.",
+    "directory": "src/gradian-ui/infographic-components/chart-line-plain-text/components/InfographicChartLinePlainText.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-chart-pie-donut-compact-card",
+    "label": "InfographicChartPieDonutCompactCard",
+    "color": "rose",
+    "icon": "ChartPie",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Donut with flanking compact cards — React remake of AntV chart-pie-donut-compact-card.",
+    "usecase": "Share breakdowns via componentType:infographic-chart-pie-donut-compact-card with values label/value/desc.",
+    "directory": "src/gradian-ui/infographic-components/chart-pie-donut-compact-card/components/InfographicChartPieDonutCompactCard.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-chart-wordcloud",
+    "label": "InfographicChartWordcloud",
+    "color": "slate",
+    "icon": "Cloud",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Modern horizontal tag cloud sized by value weight — React remake of AntV chart-wordcloud.",
+    "usecase": "Topic clouds via componentType:infographic-chart-wordcloud with values label/value.",
+    "directory": "src/gradian-ui/infographic-components/chart-wordcloud/components/InfographicChartWordcloud.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-compare-hierarchy-row-letter-card-compact-card",
+    "label": "InfographicCompareHierarchyRowLetterCardCompactCard",
+    "color": "amber",
+    "icon": "Columns2",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Before/after letter hierarchy cards — React remake of AntV compare-hierarchy-row-letter-card-compact-card.",
+    "usecase": "Comparisons via componentType:infographic-compare-hierarchy-row-letter-card-compact-card with compares/children.",
+    "directory": "src/gradian-ui/infographic-components/compare-hierarchy-row-letter-card-compact-card/components/InfographicCompareHierarchyRowLetterCardCompactCard.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-compare-quadrant-quarter-simple-card",
+    "label": "InfographicCompareQuadrantQuarterSimpleCard",
+    "color": "blue",
+    "icon": "LayoutGrid",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "2×2 risk quadrant cards with dashed axes — React remake of AntV compare-quadrant-quarter-simple-card.",
+    "usecase": "Risk matrices via componentType:infographic-compare-quadrant-quarter-simple-card with compares label/desc/icon.",
+    "directory": "src/gradian-ui/infographic-components/compare-quadrant-quarter-simple-card/components/InfographicCompareQuadrantQuarterSimpleCard.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-compare-swot",
+    "label": "InfographicCompareSwot",
+    "color": "violet",
+    "icon": "Grid2x2",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Four-column SWOT letter headers with bullet lists — React remake of AntV compare-swot.",
+    "usecase": "SWOT via componentType:infographic-compare-swot with compares/children.",
+    "directory": "src/gradian-ui/infographic-components/compare-swot/components/InfographicCompareSwot.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-hierarchy-mindmap-branch-gradient-circle-progress",
+    "label": "InfographicHierarchyMindmapBranchGradientCircleProgress",
+    "color": "cyan",
+    "icon": "GitBranch",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Bidirectional mindmap with circular progress rings — React remake of AntV hierarchy-mindmap-branch-gradient-circle-progress.",
+    "usecase": "Research trees via componentType:infographic-hierarchy-mindmap-branch-gradient-circle-progress with root/children/value.",
+    "directory": "src/gradian-ui/infographic-components/hierarchy-mindmap-branch-gradient-circle-progress/components/InfographicHierarchyMindmapBranchGradientCircleProgress.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-hierarchy-mindmap-branch-gradient-rounded-rect",
+    "label": "InfographicHierarchyMindmapBranchGradientRoundedRect",
+    "color": "teal",
+    "icon": "Workflow",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Bidirectional mindmap with rounded pill nodes — React remake of AntV hierarchy-mindmap-branch-gradient-rounded-rect.",
+    "usecase": "Topic maps via componentType:infographic-hierarchy-mindmap-branch-gradient-rounded-rect with root/children.",
+    "directory": "src/gradian-ui/infographic-components/hierarchy-mindmap-branch-gradient-rounded-rect/components/InfographicHierarchyMindmapBranchGradientRoundedRect.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-list-row-horizontal-icon-arrow",
+    "label": "InfographicListRowHorizontalIconArrow",
+    "color": "cyan",
+    "icon": "ArrowRight",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Horizontal icon arrow steps with labels and descriptions — React remake of AntV list-row-horizontal-icon-arrow.",
+    "usecase": "Capability steps via componentType:infographic-list-row-horizontal-icon-arrow with lists/sequences of label/desc/icon.",
+    "directory": "src/gradian-ui/infographic-components/list-row-horizontal-icon-arrow/components/InfographicListRowHorizontalIconArrow.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-hierarchy-tree-curved-line-badge-card",
+    "label": "InfographicHierarchyTreeCurvedLineBadgeCard",
+    "color": "blue",
+    "icon": "Network",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Curved-line hierarchy tree with badge cards — React remake of AntV hierarchy-tree-curved-line-badge-card.",
+    "usecase": "Research trees via componentType:infographic-hierarchy-tree-curved-line-badge-card with root/children.",
+    "directory": "src/gradian-ui/infographic-components/hierarchy-tree-curved-line-badge-card/components/InfographicHierarchyTreeCurvedLineBadgeCard.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-relation-dagre-flow-tb-animated-badge-card",
+    "label": "InfographicRelationDagreFlowTbAnimatedBadgeCard",
+    "color": "violet",
+    "icon": "GitFork",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Top-to-bottom animated dagre flow with badge cards — React remake of AntV relation-dagre-flow-tb-animated-badge-card.",
+    "usecase": "Workflow graphs via componentType:infographic-relation-dagre-flow-tb-animated-badge-card with nodes/relations.",
+    "directory": "src/gradian-ui/infographic-components/relation-dagre-flow-tb-animated-badge-card/components/InfographicRelationDagreFlowTbAnimatedBadgeCard.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-ascending-stairs-3d-underline-text",
+    "label": "InfographicSequenceAscendingStairs3dUnderlineText",
+    "color": "amber",
+    "icon": "Stairs",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "3D ascending stairs sequence with underlined labels — React remake of AntV sequence-ascending-stairs-3d-underline-text.",
+    "usecase": "Growth sequences via componentType:infographic-sequence-ascending-stairs-3d-underline-text with sequences label/value/desc.",
+    "directory": "src/gradian-ui/infographic-components/sequence-ascending-stairs-3d-underline-text/components/InfographicSequenceAscendingStairs3dUnderlineText.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-color-snake-steps-horizontal-icon-line",
+    "label": "InfographicSequenceColorSnakeStepsHorizontalIconLine",
+    "color": "rose",
+    "icon": "Spline",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Colored snake steps with horizontal icon connectors — React remake of AntV sequence-color-snake-steps-horizontal-icon-line.",
+    "usecase": "Journey steps via componentType:infographic-sequence-color-snake-steps-horizontal-icon-line with sequences label/value/icon.",
+    "directory": "src/gradian-ui/infographic-components/sequence-color-snake-steps-horizontal-icon-line/components/InfographicSequenceColorSnakeStepsHorizontalIconLine.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-filter-mesh-simple",
+    "label": "InfographicSequenceFilterMeshSimple",
+    "color": "teal",
+    "icon": "Filter",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Simple filter-mesh sequence of stages — React remake of AntV sequence-filter-mesh-simple.",
+    "usecase": "Filter funnels via componentType:infographic-sequence-filter-mesh-simple with sequences label/value/desc.",
+    "directory": "src/gradian-ui/infographic-components/sequence-filter-mesh-simple/components/InfographicSequenceFilterMeshSimple.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-funnel-simple",
+    "label": "InfographicSequenceFunnelSimple",
+    "color": "blue",
+    "icon": "Filter",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Vertical funnel stages with icons and descriptions — React remake of AntV sequence-funnel-simple.",
+    "usecase": "Company strengths funnel via componentType:infographic-sequence-funnel-simple with sequences label/desc/icon.",
+    "directory": "src/gradian-ui/infographic-components/sequence-funnel-simple/components/InfographicSequenceFunnelSimple.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-pyramid-simple",
+    "label": "InfographicSequencePyramidSimple",
+    "color": "violet",
+    "icon": "Layers",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Pyramid stages with icons and side labels — React remake of AntV sequence-pyramid-simple.",
+    "usecase": "Capability pyramid via componentType:infographic-sequence-pyramid-simple with sequences label/desc/icon.",
+    "directory": "src/gradian-ui/infographic-components/sequence-pyramid-simple/components/InfographicSequencePyramidSimple.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-timeline-rounded-rect-node",
+    "label": "InfographicSequenceTimelineRoundedRectNode",
+    "color": "cyan",
+    "icon": "Timeline",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Vertical timeline with rounded-rect nodes — React remake of AntV sequence-timeline-rounded-rect-node.",
+    "usecase": "Step timeline via componentType:infographic-sequence-timeline-rounded-rect-node with sequences label/desc.",
+    "directory": "src/gradian-ui/infographic-components/sequence-timeline-rounded-rect-node/components/InfographicSequenceTimelineRoundedRectNode.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-list-grid-progress-card",
+    "label": "InfographicListGridProgressCard",
+    "color": "emerald",
+    "icon": "LayoutGrid",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Responsive grid of progress cards with percent bars — React remake of AntV list-grid-progress-card.",
+    "usecase": "Scorecards via componentType:infographic-list-grid-progress-card with sequences/lists label/value/desc/icon.",
+    "directory": "src/gradian-ui/infographic-components/list-grid-progress-card/components/InfographicListGridProgressCard.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-hierarchy-tree-lr-curved-line-capsule-item",
+    "label": "InfographicHierarchyTreeLrCurvedLineCapsuleItem",
+    "color": "blue",
+    "icon": "GitBranch",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Left-to-right hierarchy tree with capsule items — React remake of AntV hierarchy-tree-lr-curved-line-capsule-item.",
+    "usecase": "Research trees via componentType:infographic-hierarchy-tree-lr-curved-line-capsule-item with root children.",
+    "directory": "src/gradian-ui/infographic-components/hierarchy-tree-lr-curved-line-capsule-item/components/InfographicHierarchyTreeLrCurvedLineCapsuleItem.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-interaction-compact-animated-rounded-rect-node",
+    "label": "InfographicSequenceInteractionCompactAnimatedRoundedRectNode",
+    "color": "teal",
+    "icon": "ArrowLeftRight",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Two-lane interaction sequence with labeled animated edges — React remake of AntV sequence-interaction-compact-animated-rounded-rect-node.",
+    "usecase": "Protocol handshakes via componentType:infographic-sequence-interaction-compact-animated-rounded-rect-node with sequences lanes and labeled relations.",
+    "directory": "src/gradian-ui/infographic-components/sequence-interaction-compact-animated-rounded-rect-node/components/InfographicSequenceInteractionCompactAnimatedRoundedRectNode.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-list-pyramid-badge-card",
+    "label": "InfographicListPyramidBadgeCard",
+    "color": "blue",
+    "icon": "LayoutTemplate",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Pyramid rows of badge cards with scores — React remake of AntV list-pyramid-badge-card.",
+    "usecase": "Score pyramids via componentType:infographic-list-pyramid-badge-card with sequences label/value/desc/icon.",
+    "directory": "src/gradian-ui/infographic-components/list-pyramid-badge-card/components/InfographicListPyramidBadgeCard.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-hierarchy-structure",
+    "label": "InfographicHierarchyStructure",
+    "color": "cyan",
+    "icon": "Layers",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "System layered architecture with modules and feature pills — React remake of AntV hierarchy-structure.",
+    "usecase": "Architecture layers via componentType:infographic-hierarchy-structure with nested root children.",
+    "directory": "src/gradian-ui/infographic-components/hierarchy-structure/components/InfographicHierarchyStructure.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-compare-hierarchy-left-right-circle-node-pill-badge",
+    "label": "InfographicCompareHierarchyLeftRightCircleNodePillBadge",
+    "color": "blue",
+    "icon": "CircleDot",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Left/right pill badges flanking overlapping circle nodes — React remake of AntV compare-hierarchy-left-right-circle-node-pill-badge.",
+    "usecase": "Competitive analysis via componentType:infographic-compare-hierarchy-left-right-circle-node-pill-badge with compares children.",
+    "directory": "src/gradian-ui/infographic-components/compare-hierarchy-left-right-circle-node-pill-badge/components/InfographicCompareHierarchyLeftRightCircleNodePillBadge.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-compare-binary-horizontal-underline-text-vs",
+    "label": "InfographicCompareBinaryHorizontalUnderlineTextVs",
+    "color": "rose",
+    "icon": "Split",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Two-sided comparison with underlined items and a center VS badge — React remake of AntV compare-binary-horizontal-underline-text-vs.",
+    "usecase": "Strengths vs weaknesses via componentType:infographic-compare-binary-horizontal-underline-text-vs with compares children.",
+    "directory": "src/gradian-ui/infographic-components/compare-binary-horizontal-underline-text-vs/components/InfographicCompareBinaryHorizontalUnderlineTextVs.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-relation-dagre-flow-lr-animated-capsule",
+    "label": "InfographicRelationDagreFlowLrAnimatedCapsule",
+    "color": "teal",
+    "icon": "GitBranch",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Left-to-right animated dagre flow with capsule nodes — React remake of AntV relation-dagre-flow-lr-animated-capsule.",
+    "usecase": "Horizontal workflows via componentType:infographic-relation-dagre-flow-lr-animated-capsule with nodes and relations.",
+    "directory": "src/gradian-ui/infographic-components/relation-dagre-flow-lr-animated-capsule/components/InfographicRelationDagreFlowLrAnimatedCapsule.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-circle-arrows-indexed-card",
+    "label": "InfographicSequenceCircleArrowsIndexedCard",
+    "color": "violet",
+    "icon": "RefreshCw",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Circular arrow loop with surrounding indexed cards — React remake of AntV sequence-circle-arrows-indexed-card.",
+    "usecase": "Cyclical strengths via componentType:infographic-sequence-circle-arrows-indexed-card with sequences label/desc/icon.",
+    "directory": "src/gradian-ui/infographic-components/sequence-circle-arrows-indexed-card/components/InfographicSequenceCircleArrowsIndexedCard.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-cylinders-3d-simple",
+    "label": "InfographicSequenceCylinders3dSimple",
+    "color": "cyan",
+    "icon": "Cylinder",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Isometric 3D cylinders with side callouts — React remake of AntV sequence-cylinders-3d-simple.",
+    "usecase": "Ranked strengths via componentType:infographic-sequence-cylinders-3d-simple with sequences label/value/desc.",
+    "directory": "src/gradian-ui/infographic-components/sequence-cylinders-3d-simple/components/InfographicSequenceCylinders3dSimple.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-mountain-underline-text",
+    "label": "InfographicSequenceMountainUnderlineText",
+    "color": "emerald",
+    "icon": "Mountain",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Mountain peaks with indexed underlined labels — React remake of AntV sequence-mountain-underline-text.",
+    "usecase": "Scenic sequences via componentType:infographic-sequence-mountain-underline-text with sequences label/value/desc.",
+    "directory": "src/gradian-ui/infographic-components/sequence-mountain-underline-text/components/InfographicSequenceMountainUnderlineText.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-roadmap-vertical-pill-badge",
+    "label": "InfographicSequenceRoadmapVerticalPillBadge",
+    "color": "slate",
+    "icon": "Route",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "S-curve road milestones with alternating pill badges — React remake of AntV sequence-roadmap-vertical-pill-badge.",
+    "usecase": "Roadmaps via componentType:infographic-sequence-roadmap-vertical-pill-badge with sequences label/desc/icon.",
+    "directory": "src/gradian-ui/infographic-components/sequence-roadmap-vertical-pill-badge/components/InfographicSequenceRoadmapVerticalPillBadge.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-sequence-timeline-simple",
+    "label": "InfographicSequenceTimelineSimple",
+    "color": "blue",
+    "icon": "ListOrdered",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Vertical colored timeline with icons and captions — React remake of AntV sequence-timeline-simple.",
+    "usecase": "Simple timelines via componentType:infographic-sequence-timeline-simple with sequences label/desc/icon.",
+    "directory": "src/gradian-ui/infographic-components/sequence-timeline-simple/components/InfographicSequenceTimelineSimple.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+  {
+    "id": "infographic-list-grid-compact-card",
+    "label": "InfographicListGridCompactCard",
+    "color": "violet",
+    "icon": "LayoutGrid",
+    "category": "data-display",
+    "useInRAG": true,
+    "description": "Compact score cards with left accent bars — React remake of AntV list-grid-compact-card.",
+    "usecase": "KPI grids via componentType:infographic-list-grid-compact-card with sequences label/value/desc/icon.",
+    "directory": "src/gradian-ui/infographic-components/list-grid-compact-card/components/InfographicListGridCompactCard.tsx",
+    "demoUrl": "/ui/components/infographic"
+  },
+
+  {
+    "id": "ui-viewer",
+    "label": "UI viewer",
+    "color": "violet",
+    "icon": "LayoutPanelLeft",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Preview InsightHero and MarqueeHero from YAML — same pipeline as markdown ```ui insight-hero / ```ui marquee-hero fences.",
+    "usecase": "Test layout hero YAML, validate webpage insight-hero / marquee-hero sections, and iterate on hub-style heroes.",
+    "directory": "src/gradian-ui/layout/hero/insight-hero/components/InsightHero.tsx",
+    "demoUrl": "/ui/components/ui-viewer"
+  },
+  {
+    "id": "form-elements-viewer",
+    "label": "Form elements viewer",
+    "color": "violet",
+    "icon": "FormInput",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Preview schema-style field YAML through FormElementFactory — load any sample into an LTR editor with scroll-to-edit.",
+    "usecase": "Browse all form controls, validate field YAML, and iterate on FormElementFactory configs before wiring schemas.",
+    "directory": "src/app/(app)/ui/components/form-elements/page.tsx",
+    "demoUrl": "/ui/components/form-elements"
+  },
+  {
+    "id": "webpage",
+    "label": "Webpage viewer",
+    "color": "violet",
+    "icon": "LayoutTemplate",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Paste YAML dynamic webpage DSL and render pitch-style pages with hero, sections, cards, stats, and media blocks.",
+    "usecase": "Preview webpage-designer output, test ```webpage markdown fences, and validate saved /webpages documents.",
+    "directory": "src/domains/dynamic-webpage/components/WebpageRenderer.tsx",
+    "demoUrl": "/ui/components/webpage"
+  },
+  {
+    "id": "force-graph",
+    "label": "ForceGraph",
+    "color": "violet",
+    "icon": "Orbit",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Force-directed graph viewer with 2D, 3D, VR, and AR modes powered by react-force-graph.",
+    "usecase": "Explore relationship graphs with physics layout, view switching, and fullscreen dialog.",
+    "directory": "src/gradian-ui/data-display/force-graph/components/ForceGraph.tsx",
+    "demoUrl": "/ui/components/force-graph"
+  },
+  {
+    "id": "graph-designer-wrapper",
+    "label": "GraphDesignerWrapper",
+    "color": "violet",
+    "icon": "Workflow",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Interactive graph designer wrapper with schema sidebar, editing tools, and persistence hooks.",
+    "usecase": "Create and edit relationship graphs with node/edge management and contextual actions.",
+    "directory": "src/domains/graph-designer/components/GraphDesignerWrapper.tsx",
+    "demoUrl": "/builder/graph-designer"
+  },
+  {
+    "id": "force-icon",
+    "label": "ForceIcon",
+    "color": "slate",
+    "icon": "Image",
+    "category": "shared",
+    "useInRAG": false,
+    "description": "Reusable icon renderer with fallback.",
+    "usecase": "Consistent icon display across app, fallback when icon missing.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ForceIcon.tsx"
+  },
+  {
+    "id": "tts-demo",
+    "label": "Text to speech",
+    "color": "violet",
+    "icon": "AudioLines",
+    "category": "shared",
+    "useInRAG": false,
+    "description": "Live demo for POST /api/tts (edge-tts-universal): language, gender, optional streamed MPEG, form-builder Textarea, and VoicePlayer with playback visualizer.",
+    "usecase": "Voice previews, accessibility, streaming vs buffered audio, and wiring the TTS API from the client.",
+    "directory": "src/app/(app)/ui/components/tts/TtsDemoClient.tsx",
+    "demoUrl": "/ui/components/tts"
+  },
+  {
+    "id": "field-role-selector",
+    "label": "FieldRoleSelector",
+    "color": "violet",
+    "icon": "Tags",
+    "category": "form-elements",
+    "useInRAG": false,
+    "description": "Schema field display-role picker with entityCode/code exclusivity rules. Options come from builder-utils ROLES (not an API).",
+    "usecase": "Schema builder field editor, column-role mapping, any UI that assigns FormField.role (title, subtitle, code, person, etc.).",
+    "directory": "src/gradian-ui/schema-manager/components/FieldRoleSelector.tsx"
+  },
+  {
+    "id": "parametric-matrix",
+    "label": "Parametric Matrix",
+    "color": "teal",
+    "icon": "Table",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Config-driven columnar/matrix production parameter readings (EAV).",
+    "usecase": "eBPR sections, any repeating parameter grid with pivot, setpoint copy, and checklist bindings.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/ParametricMatrix.tsx",
+    "configSchema": {
+      "fields": [
+        { "name": "layoutMode", "label": "Layout Mode", "type": "select", "defaultValue": "columnar", "options": [{ "id": "columnar", "label": "Columnar" }, { "id": "matrix", "label": "Matrix" }, { "id": "run_table", "label": "Run Table" }, { "id": "bag_table", "label": "Bag Table" }] },
+        { "name": "pivotColumns", "label": "Pivot Columns", "type": "select", "defaultValue": "dayIndex", "options": [{ "id": "dayIndex", "label": "Day Index" }, { "id": "runNumber", "label": "Run Number" }, { "id": "none", "label": "None" }] },
+        { "name": "copySetpointsOnOpen", "label": "Copy Setpoints To Days", "type": "boolean", "defaultValue": true },
+        { "name": "enableBarcodeEquipment", "label": "Enable Barcode Equipment", "type": "boolean", "defaultValue": false },
+        { "name": "referenceEntityId", "label": "Checklist Group ID", "type": "string" }
+      ]
+    }
+  },
+  {
+    "id": "inline-chart",
+    "label": "Inline Chart",
+    "color": "sky",
+    "icon": "LineChart",
+    "category": "form-elements",
+    "useInRAG": true,
+    "description": "Embed any dashboard chart in a form with inline data or remote URL ({{formData.*}}).",
+    "usecase": "VCD trends, SPC control charts, KPI sparklines inside batch records or any schema.",
+    "directory": "src/gradian-ui/form-builder/form-elements/components/InlineChartField.tsx",
+    "configSchema": {
+      "fields": [
+        { "name": "componentType", "label": "Chart Type", "type": "string", "description": "Chart registry id: line, bar, controlChart, sankey, waterfall, etc." },
+        { "name": "dataSourceField", "label": "Data Source Field", "type": "string", "description": "Sibling form field name for inline rows." },
+        { "name": "dataSourceUrl", "label": "Data Source URL", "type": "string", "description": "Remote URL with {{formData.*}} templates." },
+        { "name": "chartKey", "label": "Chart Key", "type": "string", "description": "Slice key for unified analytics APIs." },
+        { "name": "fallbackDataSourceField", "label": "Fallback Field", "type": "string" },
+        { "name": "height", "label": "Height (px)", "type": "number", "defaultValue": 280 },
+        { "name": "refreshOnFormDataChange", "label": "Refresh On Form Change", "type": "boolean", "defaultValue": true },
+        { "name": "title", "label": "Chart Title", "type": "string" }
+      ]
+    }
+  },
+  {
+    "id": "model-viewer",
+    "label": "ModelViewer",
+    "color": "orange",
+    "icon": "Box",
+    "category": "3d",
+    "useInRAG": true,
+    "description": "Interactive GLB 3D viewer with head-coupled perspective, hand-gesture controls, calibration, and debug panel.",
+    "usecase": "Product visualization, immersive 3D previews, head-tracked parallax demos.",
+    "directory": "src/gradian-ui/3d/model-viewer/components/ModelViewer.tsx",
+    "demoUrl": "/ui/components/model-viewer",
+    "configSchema": {
+      "fields": [
+        { "name": "modelUrl", "label": "Model URL", "type": "text" },
+        { "name": "enable3dGrid", "label": "Show 3D Grid", "type": "boolean" }
+      ]
+    }
+  },
+  {
+    "id": "genora-form",
+    "label": "Genora form",
+    "color": "emerald",
+    "icon": "FileCode2",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Token-light Genora form-schema DSL with ```genora-form markdown embeds: Mode A loads a live schema by schemaId; Mode B renders inline DSL as a form.",
+    "usecase": "AI agents emit compact forms; builders export schemas; markdown chat renders interactive create/edit forms.",
+    "directory": "src/gradian-ui/data-display/markdown/components/markdown-elements/MarkdownGenoraFormEmbed.tsx",
+    "demoUrl": "/ui/components/genora-form"
+  },
+  {
+    "id": "maya",
+    "label": "Maya",
+    "color": "violet",
+    "icon": "Sparkles",
+    "category": "shared",
+    "useInRAG": false,
+    "description": "Canvas companion with Coucou-style island peek, states, emotes, and a local Ask anything field.",
+    "usecase": "Demo an animated avatar you can drive from React props (idle, thinking, approval, dizzy) inside a top island.",
+    "directory": "src/gradian-ui/shared/maya/MayaAvatar.tsx",
+    "demoUrl": "/ui/components/maya"
+  },
+  {
+    "id": "attachments",
+    "label": "Attachments",
+    "color": "sky",
+    "icon": "Paperclip",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Partition attachment manager for schema instances: drag-drop upload card, attachment list, and dialog wired to schemaId + instanceId via the attachment BFF.",
+    "usecase": "Attach documents and media to CRM/EQMS records from the record actions menu or dedicated manager dialog.",
+    "directory": "src/gradian-ui/attachment-manager",
+    "demoUrl": "/ui/components/attachments"
+  },
+  {
+    "id": "flow",
+    "label": "Flow",
+    "color": "violet",
+    "icon": "Workflow",
+    "category": "data-display",
+    "useInRAG": false,
+    "description": "Process flow playground: BPMN designer (GraphViewer), runtime FlowGraphViewer, sticky notes, to-dos, and discussion threads with local mock data.",
+    "usecase": "Demo and validate process-flow UI surfaces before wiring a live process instance or inbox task.",
+    "directory": "src/app/(app)/ui/components/flow",
+    "demoUrl": "/ui/components/flow"
+  }
+]

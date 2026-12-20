@@ -1,0 +1,91 @@
+/* AUTO-GENERATED stand-in — third-app / host module excluded from form-builder extraction */
+import React from 'react';
+
+export default function Stub() { return null; }
+export const Message = Stub;
+export const SuspenseFallbackSkeleton = Stub;
+export const SystemAdminGate = ({ children }: { children?: React.ReactNode }) => React.createElement(React.Fragment, null, children);
+export function useSchemaBuilderAccess() {
+  return { canView: true, canEdit: true, canAdmin: true, loading: false, accessLevel: 'admin' as const };
+}
+export function useBuilderLayoutProps() { return {}; }
+export function builderBrowserTabTitle(t?: string) { return t || 'Form Builder'; }
+export const config = { demoMode: true };
+export function cn(...args: unknown[]) { return args.filter(Boolean).join(" "); }
+export const __formBuilderStub = true;
+export const isRedisEnabled: any = Stub;
+export const isRateLimitEnabled: any = Stub;
+export const getRedisUrl: any = Stub;
+export const getRedisKeyPrefix: any = Stub;
+export const getRateLimitPolicyPath: any = Stub;
+export const getRedisClient: any = Stub;
+export const pingRedis: any = Stub;
+export const disconnectRedis: any = Stub;
+export const buildRedisKey: any = Stub;
+export const loadRedisKeysRegistry: any = Stub;
+export const isNamespaceSensitive: any = Stub;
+export const redisGet: any = Stub;
+export const redisSet: any = Stub;
+export const redisDel: any = Stub;
+export const redisIncr: any = Stub;
+export const serverCacheGetJson: any = Stub;
+export const serverCacheSetJson: any = Stub;
+export const serverCacheDel: any = Stub;
+export const serverCacheGetOrLoad: any = Stub;
+export const resetServerCacheInflightForTests: any = Stub;
+export const invalidateSchemaById: any = Stub;
+export const invalidateSchemaSummaries: any = Stub;
+export const invalidateSchemaPublish: any = Stub;
+export const invalidateTenantsCatalog: any = Stub;
+export const invalidateCompaniesForTenant: any = Stub;
+export const invalidateMenuForTenantCompany: any = Stub;
+export const invalidateAppConfigCatalog: any = Stub;
+export const invalidateAiAgentsCatalog: any = Stub;
+export const invalidateAiAgentById: any = Stub;
+export const invalidateAllAiAgentDetails: any = Stub;
+export const invalidateAiRoleById: any = Stub;
+export const invalidateAiRolesCatalog: any = Stub;
+export const invalidateAllAiRoleDetails: any = Stub;
+export const invalidateAiRolesCacheIfNeeded: any = Stub;
+export const invalidateActionTypeById: any = Stub;
+export const invalidateActionTypesCatalog: any = Stub;
+export const invalidateAllActionTypeDetails: any = Stub;
+export const invalidateActionTypesCacheIfNeeded: any = Stub;
+export const invalidateHarnessCatalog: any = Stub;
+export const invalidateHarnessToolById: any = Stub;
+export const invalidateHarnessPluginById: any = Stub;
+export const invalidateRefDataCatalog: any = Stub;
+export const invalidateFeatureManifestCatalog: any = Stub;
+export const invalidateOrgRagCatalog: any = Stub;
+export const invalidateAllCatalogCaches: any = Stub;
+export const invalidateFromClearCacheRequest: any = Stub;
+export const buildOrgRagVariantHash: any = Stub;
+export const isCatalogRefSchema: any = Stub;
+export const withCatalogCache: any = Stub;
+export const cacheSchemaById: any = Stub;
+export const cacheSchemaSummary: any = Stub;
+export const readCachedSchemaByIdFromRedis: any = Stub;
+export const warmSchemaByIdCache: any = Stub;
+export const cacheTenantsList: any = Stub;
+export const cacheCompaniesForTenant: any = Stub;
+export const cacheMenuItems: any = Stub;
+export const cacheAppConfig: any = Stub;
+export const cacheAiAgentsSummary: any = Stub;
+export const cacheAiAgentById: any = Stub;
+export const cacheAiRoleById: any = Stub;
+export const cacheAiRolesList: any = Stub;
+export const cacheActionTypeById: any = Stub;
+export const cacheActionTypesList: any = Stub;
+export const cacheHarnessToolsList: any = Stub;
+export const cacheHarnessPluginsList: any = Stub;
+export const cacheHarnessToolById: any = Stub;
+export const cacheHarnessPluginById: any = Stub;
+export const cacheRefData: any = Stub;
+export const cacheOrgRag: any = Stub;
+export const cacheDataSchemaListIfCatalog: any = Stub;
+export const shouldBypassCatalogCache: any = Stub;
+export const getRedisTtlSecondsForRoute: any = Stub;
+export const getRedisTtlSecondsForPath: any = Stub;
+export const hashRedisKeySegment: any = Stub;
+export const encryptRedisPayload: any = Stub;
+export const decryptRedisPayload: any = Stub;
