@@ -1,7 +1,7 @@
 /**
  * Lists stand-in files whose original (in gradian-app) only imports modules that
  * already exist here as real (non-stand-in) files or installed packages.
- * Usage: node scripts/find-restorable-stubs.mjs [--safe] [--restore]
+ * Usage: node agent-tools/find-restorable-stubs.mjs [--safe] [--restore]
  *   --safe  only non-UI leaves (types/constants/utils/hooks); keeps third-app components and
  *           server/data-fetching modules as stand-ins so the app stays lean.
  */

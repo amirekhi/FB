@@ -1,6 +1,6 @@
 /**
  * Offline-friendly: download npm package tarballs via HTTPS and extract into node_modules.
- * Usage: node scripts/fetch-npm-tarball.mjs <name>@<version> [<name>@<version> ...]
+ * Usage: node agent-tools/fetch-npm-tarball.mjs <name>@<version> [<name>@<version> ...]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,7 +68,7 @@ function installOne(name, version) {
 
 const specs = process.argv.slice(2);
 if (specs.length === 0) {
-  console.error('Usage: node scripts/fetch-npm-tarball.mjs name@version ...');
+  console.error('Usage: node agent-tools/fetch-npm-tarball.mjs name@version ...');
   process.exit(1);
 }
 

@@ -387,7 +387,7 @@ const report = {
   deniedTotal: stubIndex.length,
 };
 fs.writeFileSync(
-  path.join(DEST_ROOT, 'scripts/extract-report.json'),
+  path.join(DEST_ROOT, 'agent-tools/extract-report.json'),
   JSON.stringify(report, null, 2),
 );
 console.log(JSON.stringify(report, null, 2));

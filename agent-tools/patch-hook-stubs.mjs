@@ -4,7 +4,7 @@
  * `Stub` (which returns null and crashes callers that destructure the result).
  * Third-app features are reported as disabled / empty. Idempotent.
  *
- *   node scripts/patch-hook-stubs.mjs
+ *   node agent-tools/patch-hook-stubs.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
